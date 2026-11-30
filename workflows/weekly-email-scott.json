@@ -98,7 +98,7 @@
             {
               "id": "c7f445db-a87d-5cf5-8bbc-c09b76034515",
               "name": "TIMELOG_PUBLIC_URL",
-              "value": "https://n8n.nerdrico.com.br/webhook/dcti-timelog?public=1",
+              "value": "https://n8n.useady.com.br/webhook/dcti-timelog?public=1",
               "type": "string"
             },
             {
