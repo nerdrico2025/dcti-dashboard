@@ -280,17 +280,17 @@
     }
   ],
   "snapshot": {
-    "snapshot_date": "2026-11-30",
+    "snapshot_date": "2026-12-06",
     "week_start": "2026-11-23",
-    "executing_text_en_CA": "No activities were logged in the dashboard this week.\nTasks completed: monthly report, LinkedIn branding templates, approved post cover, promotional video edit.\nIn progress: STL Lab page, taster definition, LinkedIn posts, agentic-process alignment.",
-    "executing_text_pt_BR": "Nenhuma atividade foi registrada no dashboard esta semana.\nTarefas concluídas: relatório mensal, templates de marca do LinkedIn, capa do post aprovado, edição dos vídeos promocionais.\nEm andamento: página do STL Lab, definição do taster, posts no LinkedIn, alinhamento dos processos agênticos.",
+    "executing_text_en_CA": "No activities or team notes were logged this week.\nTasks in progress include the STL Lab page and the taster definition.\nDone: LinkedIn branding templates and promotional videos with old logos removed.",
+    "executing_text_pt_BR": "Nenhuma atividade ou nota da equipe foi registrada nesta semana.\nTarefas em andamento incluem a página do STL Lab e a definição do taster.\nConcluído: templates de marca no LinkedIn e vídeos promocionais sem os logos antigos.",
     "how_its_going_status": "Yellow",
-    "how_its_going_text_en_CA": "Yellow: 47 of 62 cycle tasks are done (75.8%), with 15 late and 1 blocked.\nNo source is connected yet for any funnel stage, so there is no funnel data.",
-    "how_its_going_text_pt_BR": "Amarelo: 47 de 62 tarefas do ciclo concluídas (75,8%), com 15 atrasadas e 1 bloqueada.\nAinda não há fonte conectada para nenhuma etapa do funil, então não há dados de funil.",
-    "what_to_change_text_en_CA": "Clear the 15 late tasks, starting with AUD-02, the network exports due 25 November.\nUnblock M1117-06, the only blocked task: adding the DCTI logo to team LinkedIn profiles.\nConnect a data source for each funnel stage, since none has data this week.",
-    "what_to_change_text_pt_BR": "Resolver as 15 tarefas atrasadas, começando pela AUD-02, as exportações das redes, com prazo em 25 de novembro.\nDesbloquear a M1117-06, única tarefa bloqueada: adicionar o logo do DCTI aos perfis de LinkedIn da equipe.\nConectar uma fonte de dados a cada etapa do funil, pois nenhuma tem dados esta semana.",
-    "needs_from_team_en_CA": "Scott: choose the LinkedIn branding template; Pan picked \"Track every step...\".\nBoard and Scott: AUD-02, the network exports due 25 November, is still open.\nMaurício: STL-03, the STL Lab page due 25 November, is still open.",
-    "needs_from_team_pt_BR": "Scott: escolher o template de marca do LinkedIn; a Pan escolheu \"Track every step...\".\nBoard e Scott: a AUD-02, exportações das redes com prazo em 25 de novembro, segue aberta.\nMaurício: a STL-03, página do STL Lab com prazo em 25 de novembro, segue aberta.",
+    "how_its_going_text_en_CA": "Yellow: cycle is 98% done (50 of 51), with 4 tasks late and 2 blocked.\nNo funnel data for any product yet, so no line can be compared to target.",
+    "how_its_going_text_pt_BR": "Amarelo: ciclo 98% concluído (50 de 51), com 4 tarefas atrasadas e 2 bloqueadas.\nAinda não há dados de funil para nenhum produto, então nenhuma linha pode ser comparada à meta.",
+    "what_to_change_text_en_CA": "Resolve the 2 blocked tasks, M1117-03 and M1117-06.\nPrioritize STL-12: its due date, November 27, has passed.\nConnect data sources: no product stage has funnel data.",
+    "what_to_change_text_pt_BR": "Resolver as 2 tarefas bloqueadas, M1117-03 e M1117-06.\nPriorizar a STL-12: o prazo, 27 de novembro, já passou.\nConectar fontes de dados: nenhuma etapa de produto tem dados de funil.",
+    "needs_from_team_en_CA": "Scott: STL-12 (taster dates) was due November 27.\nScott: STL-10 (taster definition) was due December 2.\nMaurício: STL-03 (STL Lab page) was due December 4.",
+    "needs_from_team_pt_BR": "Scott: a STL-12 (datas do taster) tinha prazo em 27 de novembro.\nScott: a STL-10 (definição do taster) tinha prazo em 2 de dezembro.\nMaurício: a STL-03 (página do STL Lab) tinha prazo em 4 de dezembro.",
     "report_url": "https://dcti-dashboard.vercel.app?week=2026-11-23"
   },
   "kpi": {
@@ -304,70 +304,64 @@
     },
     "how_its_going_status": "Yellow",
     "tasks": {
-      "base_date": "2026-11-30",
+      "base_date": "2026-12-06",
       "cycle_start": "2026-11-23",
       "cycle_end": "2026-11-29",
       "cycle": {
-        "done": 47,
-        "total": 62,
-        "pct": 75.8
+        "done": 50,
+        "total": 51,
+        "pct": 98
       },
       "gtm_original": {
         "done": 12,
-        "expected": 17,
-        "total": 24,
-        "done_pct": 50,
-        "expected_pct": 70.8,
-        "diff_points": -20.8
+        "expected": 13,
+        "total": 23,
+        "done_pct": 52.2,
+        "expected_pct": 56.5,
+        "diff_points": -4.3
       },
       "meeting_tasks": {
-        "added": 60,
-        "done": 35
+        "added": 59,
+        "done": 37
       },
-      "late_count": 15,
-      "blocked_count": 1,
+      "late_count": 4,
+      "blocked_count": 2,
       "late_gates": [],
       "funnel_pct": null,
       "executing": {
         "this_week": [
+          "AUD-02",
           "STL-03",
           "STL-10",
           "REU-1103-12",
-          "M1117-03"
+          "M1124-03",
+          "M1124-04",
+          "MAN-FND-004"
         ],
         "next_week": [
           "CMP-04",
-          "AUD-02",
           "STL-12",
           "REU-1103-09",
           "M1110-03",
           "M1110-04",
-          "M1117-08",
           "M1117-10",
           "M1117-13",
-          "MAN-CNT-003",
           "M1124-01",
-          "M1124-03",
-          "M1124-04",
           "M1124-05",
           "M1124-06"
         ]
       },
       "to_change": [
-        "AUD-02",
-        "AUD-03",
-        "AUD-04",
         "STL-03",
         "STL-10",
         "STL-12",
         "REU-1014-04",
-        "REU-1103-09",
         "M1117-03",
         "M1117-05",
         "M1117-06",
         "M1117-08",
         "M1117-12",
-        "MAN-CNT-003"
+        "M1124-05"
       ],
       "team_needs": [
         {
@@ -375,7 +369,7 @@
           "tasks": [
             {
               "task_id": "AUD-02",
-              "due_date": "2026-11-25"
+              "due_date": "2026-12-29"
             }
           ]
         },
@@ -384,7 +378,7 @@
           "tasks": [
             {
               "task_id": "STL-03",
-              "due_date": "2026-11-25"
+              "due_date": "2026-12-04"
             }
           ]
         },
@@ -393,7 +387,7 @@
           "tasks": [
             {
               "task_id": "AUD-02",
-              "due_date": "2026-11-25"
+              "due_date": "2026-12-29"
             },
             {
               "task_id": "STL-10",
@@ -405,7 +399,7 @@
             },
             {
               "task_id": "REU-1103-12",
-              "due_date": "2026-12-01"
+              "due_date": "2026-12-11"
             },
             {
               "task_id": "M1117-10",
@@ -413,7 +407,7 @@
             },
             {
               "task_id": "M1117-13",
-              "due_date": "2026-11-30"
+              "due_date": "2026-12-07"
             },
             {
               "task_id": "M1124-05",
@@ -421,7 +415,7 @@
             },
             {
               "task_id": "M1124-06",
-              "due_date": "2026-12-01"
+              "due_date": "2026-12-22"
             }
           ]
         }
@@ -437,28 +431,14 @@
         "AUD-02": {
           "title_en_CA": "Exports delivered by the nominated networks",
           "title_pt_BR": "Exportações entregues pelas redes indicadas",
-          "due_date": "2026-11-25",
-          "status": "next",
-          "change_note": ""
-        },
-        "AUD-03": {
-          "title_en_CA": "Consolidate and de-duplicate the exports",
-          "title_pt_BR": "Consolidar as exportações e remover duplicados",
-          "due_date": "2026-11-25",
-          "status": "backlog",
-          "change_note": ""
-        },
-        "AUD-04": {
-          "title_en_CA": "Apply the Persona Matrix filter",
-          "title_pt_BR": "Aplicar o filtro da Persona Matrix",
-          "due_date": "2026-11-25",
-          "status": "backlog",
+          "due_date": "2026-12-29",
+          "status": "doing",
           "change_note": ""
         },
         "STL-03": {
           "title_en_CA": "Publish the STL Lab page: dated sessions, email capture, Zoho tag",
           "title_pt_BR": "Publicar a página do STL Lab: sessões com data, captura de e-mail e tag no Zoho",
-          "due_date": "2026-11-25",
+          "due_date": "2026-12-04",
           "status": "doing",
           "change_note": ""
         },
@@ -486,21 +466,21 @@
         "REU-1103-09": {
           "title_en_CA": "Visibility plan with Prosci, IMD and SHRM",
           "title_pt_BR": "Plano de visibilidade com Prosci, IMD e SHRM",
-          "due_date": "2026-11-27",
+          "due_date": "2026-12-08",
           "status": "next",
           "change_note": ""
         },
         "REU-1103-12": {
           "title_en_CA": "Align with Scott on the agentic-process idea before taking it to Mauricio",
           "title_pt_BR": "Alinhar com o Scott a ideia dos processos agênticos antes de levar ao Mauricio",
-          "due_date": "2026-12-01",
+          "due_date": "2026-12-11",
           "status": "doing",
           "change_note": ""
         },
         "M1110-03": {
           "title_en_CA": "Prepare one strategic blog article for Google",
           "title_pt_BR": "Preparar um artigo estratégico para o blog, voltado ao Google",
-          "due_date": "2026-12-01",
+          "due_date": "2026-12-08",
           "status": "next",
           "change_note": ""
         },
@@ -514,8 +494,8 @@
         "M1117-03": {
           "title_en_CA": "Publish the short and long versions of the prepared LinkedIn posts",
           "title_pt_BR": "Publicar as versões curta e longa dos posts preparados no LinkedIn",
-          "due_date": "2026-11-24",
-          "status": "doing",
+          "due_date": "2026-12-22",
+          "status": "blocked",
           "change_note": ""
         },
         "M1117-05": {
@@ -528,7 +508,7 @@
         "M1117-06": {
           "title_en_CA": "Research adding the DCTI logo to team members' LinkedIn profiles",
           "title_pt_BR": "Pesquisar como adicionar o logo do DCTI aos perfis de LinkedIn da equipe",
-          "due_date": "2026-11-27",
+          "due_date": "2026-12-22",
           "status": "blocked",
           "change_note": ""
         },
@@ -536,8 +516,8 @@
           "title_en_CA": "Schedule a January meeting on paid LinkedIn advertising strategy",
           "title_pt_BR": "Agendar reunião de janeiro sobre a estratégia de anúncios pagos no LinkedIn",
           "due_date": "2026-11-24",
-          "status": "next",
-          "change_note": ""
+          "status": "done",
+          "change_note": "Ficou para dia 12/01"
         },
         "M1117-10": {
           "title_en_CA": "Build wireframe of webcasts on the STL Lab in January and February",
@@ -556,36 +536,29 @@
         "M1117-13": {
           "title_en_CA": "Finalize and distribute the 3 press releases to journalists",
           "title_pt_BR": "Finalizar e distribuir os 3 press releases aos jornalistas",
-          "due_date": "2026-11-30",
-          "status": "next",
-          "change_note": ""
-        },
-        "MAN-CNT-003": {
-          "title_en_CA": "newsletter branding proposal",
-          "title_pt_BR": "Propor o branding do informativo (newsletter)",
-          "due_date": "2026-11-26",
+          "due_date": "2026-12-07",
           "status": "next",
           "change_note": ""
         },
         "M1124-01": {
           "title_en_CA": "Estimate the timeline to launch the newsletter MVP",
           "title_pt_BR": "Estimar o prazo para colocar o MVP da newsletter no ar",
-          "due_date": "2026-12-01",
+          "due_date": "2026-12-08",
           "status": "next",
           "change_note": ""
         },
         "M1124-03": {
           "title_en_CA": "Contact niche media to pitch guest posts about the press releases",
           "title_pt_BR": "Contatar mídias de nicho para sugerir guest posts sobre os press releases",
-          "due_date": "2026-12-01",
-          "status": "next",
+          "due_date": "2026-12-22",
+          "status": "doing",
           "change_note": ""
         },
         "M1124-04": {
           "title_en_CA": "Research paid press release distribution services and present a quote to Scott",
           "title_pt_BR": "Pesquisar serviços pagos de distribuição de press release e apresentar o orçamento ao Scott",
-          "due_date": "2026-12-01",
-          "status": "next",
+          "due_date": "2026-12-22",
+          "status": "doing",
           "change_note": ""
         },
         "M1124-05": {
@@ -598,19 +571,26 @@
         "M1124-06": {
           "title_en_CA": "Write the introduction emails presenting Rafael to the mapped journalists",
           "title_pt_BR": "Escrever os e-mails de apresentação do Rafael aos jornalistas mapeados",
-          "due_date": "2026-12-01",
+          "due_date": "2026-12-22",
           "status": "next",
+          "change_note": ""
+        },
+        "MAN-FND-004": {
+          "title_en_CA": "",
+          "title_pt_BR": "MVP da Unificação os 3 agentes (dashboard GTM, agente escritor e loop de revisão)",
+          "due_date": "2026-12-22",
+          "status": "doing",
           "change_note": ""
         }
       },
       "summary": {
-        "active": 87,
-        "backlog": 17,
-        "next": 16,
-        "doing": 4,
-        "blocked": 1,
-        "late": 15,
-        "done": 49
+        "active": 86,
+        "backlog": 15,
+        "next": 10,
+        "doing": 7,
+        "blocked": 2,
+        "late": 4,
+        "done": 52
       },
       "completed_last_cycle": [
         {
@@ -1344,28 +1324,6 @@
       "AI Transformation / Demo/Trial request",
       "AI Transformation / Sale (revenue)"
     ],
-    "collection": {
-      "stages_without_source": [
-        "ISRA / Site visits",
-        "ISRA / White paper download",
-        "ISRA / Newsletter signup",
-        "ISRA / Product page view",
-        "ISRA / Demo/Trial request",
-        "ISRA / Sale (revenue)",
-        "STL Course / Site visits",
-        "STL Course / White paper download",
-        "STL Course / Newsletter signup",
-        "STL Course / Product page view",
-        "STL Course / Demo/Trial request",
-        "STL Course / Sale (revenue)",
-        "AI Transformation / Site visits",
-        "AI Transformation / White paper download",
-        "AI Transformation / Newsletter signup",
-        "AI Transformation / Product page view",
-        "AI Transformation / Demo/Trial request",
-        "AI Transformation / Sale (revenue)"
-      ],
-      "failures": []
-    }
+    "collection": null
   }
 }
