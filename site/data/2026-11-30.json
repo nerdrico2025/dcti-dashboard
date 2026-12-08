@@ -280,17 +280,17 @@
     }
   ],
   "snapshot": {
-    "snapshot_date": "2026-12-07",
+    "snapshot_date": "2026-12-08",
     "week_start": "2026-11-30",
-    "executing_text_en_CA": "No activities were logged this week.\nIn progress in the task plan: publishing the STL Lab page.\nIn progress in the task plan: defining the taster.",
-    "executing_text_pt_BR": "Nenhuma atividade foi registrada nesta semana.\nEm andamento no plano de tarefas: publicação da página do STL Lab.\nEm andamento no plano de tarefas: definição do taster.",
+    "executing_text_en_CA": "In progress: publish the STL Lab page (STL-03).\nIn progress: define the teaser (STL-10).\nIn progress: contact niche media to pitch guest posts (M1124-03).",
+    "executing_text_pt_BR": "Em andamento: publicar a página do STL Lab (STL-03).\nEm andamento: definir o teaser (STL-10).\nEm andamento: contatar mídias de nicho para sugerir guest posts (M1124-03).",
     "how_its_going_status": "Yellow",
-    "how_its_going_text_en_CA": "Yellow: 52 of 56 cycle tasks are done, with 4 late and 2 blocked.\nNo source connected yet for any funnel stage, so there is nothing to compare to target.",
-    "how_its_going_text_pt_BR": "Amarelo: 52 de 56 tarefas do ciclo concluídas, com 4 atrasadas e 2 bloqueadas.\nAinda não há fonte conectada para nenhuma etapa do funil, então não há o que comparar com a meta.",
-    "what_to_change_text_en_CA": "Unblock the 2 blocked tasks: publishing the LinkedIn posts and adding the logo to profiles.\nStart STL-12 and M1124-05, both past due and still in Next.\nConnect a data source for the funnel stages that have none.",
-    "what_to_change_text_pt_BR": "Desbloquear as 2 tarefas bloqueadas: publicar os posts no LinkedIn e adicionar o logo aos perfis.\nIniciar STL-12 e M1124-05, ambas vencidas e ainda em Próximas.\nConectar uma fonte de dados para as etapas do funil que não têm nenhuma.",
-    "needs_from_team_en_CA": "Scott: STL-12, taster dates and registration on the STL page, due Nov 27.\nScott: STL-10, taster definition, due Dec 2.\nMaurício: STL-03, STL Lab page publication, due Dec 4.",
-    "needs_from_team_pt_BR": "Scott: STL-12, datas do taster e inscrição na página do STL, prazo 27/11.\nScott: STL-10, definição do taster, prazo 02/12.\nMaurício: STL-03, publicação da página do STL Lab, prazo 04/12.",
+    "how_its_going_text_en_CA": "Yellow: 52 of 55 cycle tasks are done, with 4 late and 2 blocked.\nNo funnel stage has data this week.",
+    "how_its_going_text_pt_BR": "Amarelo: 52 de 55 tarefas do ciclo concluídas, com 4 atrasadas e 2 bloqueadas.\nNenhuma etapa do funil tem dados nesta semana.",
+    "what_to_change_text_en_CA": "Unblock the 2 blocked tasks: M1117-03 (LinkedIn posts) and M1117-06 (logo on profiles).\nReview the 4 late tasks and set new dates.\nConnect data sources: no funnel stage has data this week.",
+    "what_to_change_text_pt_BR": "Desbloquear as 2 tarefas bloqueadas: M1117-03 (posts no LinkedIn) e M1117-06 (logo nos perfis).\nRevisar as 4 tarefas atrasadas e definir novas datas.\nConectar fontes de dados: nenhuma etapa do funil tem dados nesta semana.",
+    "needs_from_team_en_CA": "Scott: STL-12 (teaser dates) was due Nov 27 and is still pending.\nScott: M1124-05 (check with Bill Fischer on interviews) was due Dec 1.\nMaurício: STL-03 (STL Lab page) was due Dec 4.",
+    "needs_from_team_pt_BR": "Scott: STL-12 (datas do teaser) venceu em 27/11 e segue pendente.\nScott: M1124-05 (consultar Bill Fischer sobre entrevistas) venceu em 01/12.\nMaurício: STL-03 (página do STL Lab) venceu em 04/12.",
     "report_url": "https://dcti-dashboard.vercel.app?week=2026-11-30"
   },
   "kpi": {
@@ -304,25 +304,25 @@
     },
     "how_its_going_status": "Yellow",
     "tasks": {
-      "base_date": "2026-12-07",
+      "base_date": "2026-12-08",
       "cycle_start": "2026-11-30",
       "cycle_end": "2026-12-06",
       "cycle": {
         "done": 52,
-        "total": 56,
-        "pct": 92.9
+        "total": 55,
+        "pct": 94.5
       },
       "gtm_original": {
         "done": 12,
-        "expected": 15,
+        "expected": 14,
         "total": 23,
         "done_pct": 52.2,
-        "expected_pct": 65.2,
-        "diff_points": -13
+        "expected_pct": 60.9,
+        "diff_points": -8.7
       },
       "meeting_tasks": {
         "added": 59,
-        "done": 37
+        "done": 38
       },
       "late_count": 4,
       "blocked_count": 2,
@@ -333,10 +333,8 @@
           "AUD-02",
           "STL-03",
           "STL-10",
-          "REU-1103-12",
           "M1124-03",
-          "M1124-04",
-          "MAN-FND-004"
+          "M1124-04"
         ],
         "next_week": [
           "CMP-04",
@@ -361,6 +359,7 @@
         "M1117-06",
         "M1117-08",
         "M1117-12",
+        "M1117-13",
         "M1124-05"
       ],
       "team_needs": [
@@ -391,15 +390,11 @@
             },
             {
               "task_id": "STL-10",
-              "due_date": "2026-12-02"
+              "due_date": "2026-12-15"
             },
             {
               "task_id": "STL-12",
               "due_date": "2026-11-27"
-            },
-            {
-              "task_id": "REU-1103-12",
-              "due_date": "2026-12-11"
             },
             {
               "task_id": "M1117-10",
@@ -443,15 +438,15 @@
           "change_note": ""
         },
         "STL-10": {
-          "title_en_CA": "Define the taster: format, dates (W8–W10), registration page, SHRM plan",
-          "title_pt_BR": "Definir o taster: formato, datas (W8–W10), página de inscrição e plano SHRM",
-          "due_date": "2026-12-02",
+          "title_en_CA": "Define the teaser: format, dates (W8–W10), registration page, SHRM plan",
+          "title_pt_BR": "Definir o teaser: formato, datas (W8–W10), página de inscrição e plano SHRM",
+          "due_date": "2026-12-15",
           "status": "doing",
           "change_note": "Taste Definition - https://docs.google.com/document/d/1vjIF0RkiCqwSulH-fVE7-ljmXpd35fYSWgQ9DtRkIMM/edit?usp=sharing"
         },
         "STL-12": {
-          "title_en_CA": "Fix the taster dates; publish the registration on the STL page",
-          "title_pt_BR": "Definir as datas do taster; publicar a inscrição na página do STL",
+          "title_en_CA": "Fix the teaser dates; publish the registration on the STL page",
+          "title_pt_BR": "Definir as datas do teaser; publicar a inscrição na página do STL",
           "due_date": "2026-11-27",
           "status": "next",
           "change_note": ""
@@ -468,13 +463,6 @@
           "title_pt_BR": "Plano de visibilidade com Prosci, IMD e SHRM",
           "due_date": "2026-12-08",
           "status": "next",
-          "change_note": ""
-        },
-        "REU-1103-12": {
-          "title_en_CA": "Align with Scott on the agentic-process idea before taking it to Mauricio",
-          "title_pt_BR": "Alinhar com o Scott a ideia dos processos agênticos antes de levar ao Mauricio",
-          "due_date": "2026-12-11",
-          "status": "doing",
           "change_note": ""
         },
         "M1110-03": {
@@ -574,23 +562,16 @@
           "due_date": "2026-12-22",
           "status": "next",
           "change_note": ""
-        },
-        "MAN-FND-004": {
-          "title_en_CA": "",
-          "title_pt_BR": "MVP da Unificação os 3 agentes (dashboard GTM, agente escritor e loop de revisão)",
-          "due_date": "2026-12-22",
-          "status": "doing",
-          "change_note": ""
         }
       },
       "summary": {
-        "active": 86,
+        "active": 87,
         "backlog": 15,
         "next": 10,
-        "doing": 7,
+        "doing": 5,
         "blocked": 2,
         "late": 4,
-        "done": 52
+        "done": 55
       },
       "completed_last_cycle": [
         {
@@ -1315,28 +1296,6 @@
       "AI Transformation / Demo/Trial request",
       "AI Transformation / Sale (revenue)"
     ],
-    "collection": {
-      "stages_without_source": [
-        "ISRA / Site visits",
-        "ISRA / White paper download",
-        "ISRA / Newsletter signup",
-        "ISRA / Product page view",
-        "ISRA / Demo/Trial request",
-        "ISRA / Sale (revenue)",
-        "STL Course / Site visits",
-        "STL Course / White paper download",
-        "STL Course / Newsletter signup",
-        "STL Course / Product page view",
-        "STL Course / Demo/Trial request",
-        "STL Course / Sale (revenue)",
-        "AI Transformation / Site visits",
-        "AI Transformation / White paper download",
-        "AI Transformation / Newsletter signup",
-        "AI Transformation / Product page view",
-        "AI Transformation / Demo/Trial request",
-        "AI Transformation / Sale (revenue)"
-      ],
-      "failures": []
-    }
+    "collection": null
   }
 }
