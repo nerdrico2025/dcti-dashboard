@@ -159,17 +159,16 @@
   .activities { margin-top: 40px; }
   .act-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
   .act-top .section-title { margin-bottom: 0; }
-  .week-filter { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 4px; background: #fff; border-radius: 12px; box-shadow: var(--shadow); }
-  .week-filter button {
-    font: inherit; font-size: 0.875rem; font-weight: 600; min-height: 36px; padding: 4px 12px; cursor: pointer;
-    border: 0; border-radius: 9px; background: transparent; color: var(--text); display: inline-flex; align-items: center; gap: 6px;
+  .act-top > div:first-child { min-width: 0; }
+  .act-hint { margin-top: 4px; font-size: 0.8125rem; color: var(--muted); }
+  .week-filter { display: flex; align-items: center; gap: 10px; }
+  .week-filter label { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+  select.week-select {
+    font-size: 0.9375rem; font-weight: 600; color: var(--text); min-height: 40px; min-width: 16rem; padding: 6px 36px 6px 12px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a5563' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); -webkit-appearance: none; appearance: none;
   }
-  .week-filter button:hover { background: var(--accent-soft); }
-  .week-filter button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-  .week-filter .wf-tag { font-size: 0.75rem; font-weight: 600; opacity: 0.8; }
-  .week-filter .wf-n { font-size: 0.75rem; font-weight: 700; min-width: 1.6em; padding: 0 6px; border-radius: 999px; background: #eef1f5; color: var(--muted); text-align: center; }
-  .week-filter button[aria-pressed="true"] .wf-n { background: rgba(255, 255, 255, 0.22); color: #fff; }
-  .act-hint { margin: -4px 0 16px; font-size: 0.875rem; color: var(--muted); }
+  select.week-select:hover { border-color: #9cbde3; }
   .act-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); align-items: start; }
   .box-done { --tone: #1f7a43; --tone-soft: #e7f5ec; }
   .act-col { padding: 24px 22px; }
@@ -353,6 +352,8 @@
     .strategy-grid { grid-template-columns: 1fr; gap: 24px; }
     .act-board, .products { grid-template-columns: minmax(0, 1fr); }
     .how-stats { grid-template-columns: 1fr; }
+    .week-filter { width: 100%; }
+    select.week-select { flex: 1; min-width: 0; }
     .stat + .stat { border-left: 0; border-top: 1px solid #e3e8ef; }
     .cycle-card { grid-template-columns: 1fr; }
     .needs-people { grid-template-columns: 1fr; }
@@ -556,12 +557,15 @@
         <!-- Activities: completed / executing / to change, filtered by week (the work cycle is weekly) -->
         <section class="activities" aria-labelledby="act-title">
           <div class="act-top">
-            <h2 class="section-title" id="act-title"></h2>
-            <div class="week-filter" id="act-filter" role="group" aria-labelledby="act-filter-label" hidden>
-              <span class="visually-hidden" id="act-filter-label"></span>
+            <div>
+              <h2 class="section-title" id="act-title"></h2>
+              <p class="act-hint" id="act-hint" hidden></p>
+            </div>
+            <div class="week-filter" id="act-filter" hidden>
+              <label for="act-week" id="act-filter-label"></label>
+              <select class="week-select" id="act-week"></select>
             </div>
           </div>
-          <p class="act-hint" id="act-hint" hidden></p>
           <div class="act-board">
             <article class="card box act-col box-done" aria-labelledby="act-done-title" id="act-done">
               <div class="box-head">
@@ -753,11 +757,13 @@
     'label.done_no_owner':     { 'en-CA': 'No owner', 'pt-BR': 'Sem responsável' },
     'label.done_on':           { 'en-CA': 'done {date}', 'pt-BR': 'concluída {date}' },
     'label.activities':        { 'en-CA': 'Activities by week', 'pt-BR': 'Atividades por semana' },
-    'label.week_filter':       { 'en-CA': 'Show the week', 'pt-BR': 'Mostrar a semana' },
-    'label.all_weeks':         { 'en-CA': 'All', 'pt-BR': 'Todas' },
+    'label.week_filter':       { 'en-CA': 'Week', 'pt-BR': 'Semana' },
+    'label.tasks_one':         { 'en-CA': '{n} task', 'pt-BR': '{n} tarefa' },
+    'label.tasks_many':        { 'en-CA': '{n} tasks', 'pt-BR': '{n} tarefas' },
+    'label.all_weeks':         { 'en-CA': 'All weeks', 'pt-BR': 'Todas as semanas' },
     'label.week_last':         { 'en-CA': 'last week', 'pt-BR': 'semana passada' },
     'label.week_this':         { 'en-CA': 'this week', 'pt-BR': 'esta semana' },
-    'label.week_next':         { 'en-CA': 'next week', 'pt-BR': 'próxima' },
+    'label.week_next':         { 'en-CA': 'next week', 'pt-BR': 'próxima semana' },
     'label.week_earlier':      { 'en-CA': 'Before {date}', 'pt-BR': 'Antes de {date}' },
     'label.week_later':        { 'en-CA': 'After {date}', 'pt-BR': 'Depois de {date}' },
     'label.week_none':         { 'en-CA': 'No due date', 'pt-BR': 'Sem prazo' },
@@ -1461,22 +1467,19 @@
     if (!counts[m.cur]) counts[m.cur] = 0;   // the current week is always offered
     var keys = Object.keys(counts).sort(function (a, b) { return bucketOrder(a) < bucketOrder(b) ? -1 : 1; });
     if (state.weekFilter !== 'all' && keys.indexOf(state.weekFilter) < 0) state.weekFilter = 'all';
-    clear(filterBox);
-    var lbl = el('span', 'visually-hidden', uiText('label.week_filter'));
-    lbl.id = 'act-filter-label';
-    filterBox.appendChild(lbl);
-    function addBtn(key, text, tag, n) {
-      var b = el('button');
-      b.type = 'button';
-      b.setAttribute('aria-pressed', state.weekFilter === key ? 'true' : 'false');
-      b.appendChild(el('span', null, text));
-      if (tag) b.appendChild(el('span', 'wf-tag', tag));
-      b.appendChild(el('span', 'wf-n', fmtNumber(n)));
-      b.addEventListener('click', function () { state.weekFilter = key; renderBoard(t, kpi, snap); });
-      filterBox.appendChild(b);
+    // one option per week: "7–13 dez. (semana passada) · 3 tarefas"; the number = tasks of that week in the 3 columns
+    $('act-filter-label').textContent = uiText('label.week_filter');
+    var sel = $('act-week');
+    clear(sel);
+    function addOpt(key, text, n) {
+      var o = el('option', null, text + ' · ' + fill(uiText(n === 1 ? 'label.tasks_one' : 'label.tasks_many'), { n: fmtNumber(n) }));
+      o.value = key;
+      if (state.weekFilter === key) o.selected = true;
+      sel.appendChild(o);
     }
-    addBtn('all', uiText('label.all_weeks'), '', m.done.length + m.exec.length + m.change.length);
-    keys.forEach(function (k) { addBtn(k, bucketLabel(k, m.cur), bucketTag(k, m.cur), counts[k]); });
+    addOpt('all', uiText('label.all_weeks'), m.done.length + m.exec.length + m.change.length);
+    keys.forEach(function (k) { var tag = bucketTag(k, m.cur); addOpt(k, bucketLabel(k, m.cur) + (tag ? ' (' + tag + ')' : ''), counts[k]); });
+    sel.onchange = function () { state.weekFilter = sel.value; renderBoard(t, kpi, snap); sel.focus(); };
     hint.textContent = uiText('label.act_hint');
     var f = state.weekFilter, empty = uiText(f === 'all' ? 'label.col_empty_all' : 'label.col_empty');
     var doneEmpty = (f !== 'all' && f !== 'earlier' && f >= m.cur) || f === 'later' ? uiText('label.done_later') : empty;
