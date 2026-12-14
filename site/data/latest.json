@@ -280,22 +280,22 @@
     }
   ],
   "snapshot": {
-    "snapshot_date": "2026-12-08",
-    "week_start": "2026-11-30",
-    "executing_text_en_CA": "In progress: publish the STL Lab page (STL-03).\nIn progress: define the teaser (STL-10).\nIn progress: contact niche media to pitch guest posts (M1124-03).",
-    "executing_text_pt_BR": "Em andamento: publicar a página do STL Lab (STL-03).\nEm andamento: definir o teaser (STL-10).\nEm andamento: contatar mídias de nicho para sugerir guest posts (M1124-03).",
+    "snapshot_date": "2026-12-14",
+    "week_start": "2026-12-07",
+    "executing_text_en_CA": "Publishing the STL Lab page: dated sessions, email capture, Zoho tag (STL-03).\nDefining the teaser: format, dates, registration page, SHRM plan (STL-10).\nContacting niche media to pitch guest posts about the press releases (M1124-03).",
+    "executing_text_pt_BR": "Publicando a página do STL Lab: sessões com data, captura de e-mail, tag no Zoho (STL-03).\nDefinindo o teaser: formato, datas, página de inscrição, plano SHRM (STL-10).\nContatando mídias de nicho para sugerir guest posts sobre os press releases (M1124-03).",
     "how_its_going_status": "Yellow",
-    "how_its_going_text_en_CA": "Yellow: 52 of 55 cycle tasks are done, with 4 late and 2 blocked.\nNo funnel stage has data this week.",
-    "how_its_going_text_pt_BR": "Amarelo: 52 de 55 tarefas do ciclo concluídas, com 4 atrasadas e 2 bloqueadas.\nNenhuma etapa do funil tem dados nesta semana.",
-    "what_to_change_text_en_CA": "Unblock the 2 blocked tasks: M1117-03 (LinkedIn posts) and M1117-06 (logo on profiles).\nReview the 4 late tasks and set new dates.\nConnect data sources: no funnel stage has data this week.",
-    "what_to_change_text_pt_BR": "Desbloquear as 2 tarefas bloqueadas: M1117-03 (posts no LinkedIn) e M1117-06 (logo nos perfis).\nRevisar as 4 tarefas atrasadas e definir novas datas.\nConectar fontes de dados: nenhuma etapa do funil tem dados nesta semana.",
-    "needs_from_team_en_CA": "Scott: STL-12 (teaser dates) was due Nov 27 and is still pending.\nScott: M1124-05 (check with Bill Fischer on interviews) was due Dec 1.\nMaurício: STL-03 (STL Lab page) was due Dec 4.",
-    "needs_from_team_pt_BR": "Scott: STL-12 (datas do teaser) venceu em 27/11 e segue pendente.\nScott: M1124-05 (consultar Bill Fischer sobre entrevistas) venceu em 01/12.\nMaurício: STL-03 (página do STL Lab) venceu em 04/12.",
-    "report_url": "https://dcti-dashboard.vercel.app?week=2026-11-30"
+    "how_its_going_text_en_CA": "Yellow: 55 of 56 cycle tasks are done, but 1 is late and 2 are blocked.\nNo funnel data this week for any product stage.",
+    "how_its_going_text_pt_BR": "Amarelo: 55 de 56 tarefas do ciclo estão concluídas, mas 1 está atrasada e 2 estão bloqueadas.\nSem dados de funil nesta semana para nenhuma etapa de produto.",
+    "what_to_change_text_en_CA": "Unblock the 2 blocked tasks: M1117-03 and M1117-06.\nM1124-05, due December 1, is still marked next; confirm a new date.\nConnect a data source for the funnel stages; none has data this week.",
+    "what_to_change_text_pt_BR": "Desbloquear as 2 tarefas bloqueadas: M1117-03 e M1117-06.\nM1124-05, com prazo em 1 de dezembro, ainda está como próxima; confirmar nova data.\nConectar uma fonte de dados às etapas do funil; nenhuma tem dados nesta semana.",
+    "needs_from_team_en_CA": "Scott to decide the LinkedIn branding template (M1117-05).\nScott to check with Bill Fischer about interviews (M1124-05), due December 1.\nDecision needed to unblock M1117-03 and M1117-06.",
+    "needs_from_team_pt_BR": "Scott decidir o template de marca do LinkedIn (M1117-05).\nScott consultar o Bill Fischer sobre entrevistas (M1124-05), com prazo em 1 de dezembro.\nDecisão necessária para desbloquear M1117-03 e M1117-06.",
+    "report_url": "https://dcti-dashboard.vercel.app?week=2026-12-07"
   },
   "kpi": {
-    "week_start": "2026-11-30",
-    "week_end": "2026-12-06",
+    "week_start": "2026-12-07",
+    "week_end": "2026-12-13",
     "currency": "EUR",
     "status_rules": {
       "green_min_pct": 100,
@@ -304,27 +304,27 @@
     },
     "how_its_going_status": "Yellow",
     "tasks": {
-      "base_date": "2026-12-08",
-      "cycle_start": "2026-11-30",
-      "cycle_end": "2026-12-06",
+      "base_date": "2026-12-14",
+      "cycle_start": "2026-12-07",
+      "cycle_end": "2026-12-13",
       "cycle": {
-        "done": 52,
-        "total": 55,
-        "pct": 94.5
+        "done": 55,
+        "total": 56,
+        "pct": 98.2
       },
       "gtm_original": {
         "done": 12,
-        "expected": 14,
-        "total": 23,
-        "done_pct": 52.2,
-        "expected_pct": 60.9,
-        "diff_points": -8.7
+        "expected": 12,
+        "total": 22,
+        "done_pct": 54.5,
+        "expected_pct": 54.5,
+        "diff_points": 0
       },
       "meeting_tasks": {
-        "added": 59,
-        "done": 38
+        "added": 69,
+        "done": 43
       },
-      "late_count": 4,
+      "late_count": 1,
       "blocked_count": 2,
       "late_gates": [],
       "funnel_pct": null,
@@ -334,32 +334,32 @@
           "STL-03",
           "STL-10",
           "M1124-03",
-          "M1124-04"
+          "M1124-04",
+          "M1214-03",
+          "M1214-04"
         ],
         "next_week": [
           "CMP-04",
           "STL-12",
+          "REU-1103-04",
           "REU-1103-09",
           "M1110-03",
-          "M1110-04",
           "M1117-10",
           "M1117-13",
           "M1124-01",
           "M1124-05",
-          "M1124-06"
+          "M1124-06",
+          "M1214-02"
         ]
       },
       "to_change": [
-        "STL-03",
         "STL-10",
-        "STL-12",
         "REU-1014-04",
         "M1117-03",
         "M1117-05",
         "M1117-06",
         "M1117-08",
         "M1117-12",
-        "M1117-13",
         "M1124-05"
       ],
       "team_needs": [
@@ -377,7 +377,11 @@
           "tasks": [
             {
               "task_id": "STL-03",
-              "due_date": "2026-12-04"
+              "due_date": "2026-12-31"
+            },
+            {
+              "task_id": "REU-1103-04",
+              "due_date": "2026-12-29"
             }
           ]
         },
@@ -390,19 +394,19 @@
             },
             {
               "task_id": "STL-10",
-              "due_date": "2026-12-15"
+              "due_date": "2026-12-22"
             },
             {
               "task_id": "STL-12",
-              "due_date": "2026-11-27"
+              "due_date": "2026-12-25"
             },
             {
               "task_id": "M1117-10",
-              "due_date": "2026-12-08"
+              "due_date": "2027-01-12"
             },
             {
               "task_id": "M1117-13",
-              "due_date": "2026-12-07"
+              "due_date": "2027-01-12"
             },
             {
               "task_id": "M1124-05",
@@ -433,21 +437,21 @@
         "STL-03": {
           "title_en_CA": "Publish the STL Lab page: dated sessions, email capture, Zoho tag",
           "title_pt_BR": "Publicar a página do STL Lab: sessões com data, captura de e-mail e tag no Zoho",
-          "due_date": "2026-12-04",
+          "due_date": "2026-12-31",
           "status": "doing",
           "change_note": ""
         },
         "STL-10": {
           "title_en_CA": "Define the teaser: format, dates (W8–W10), registration page, SHRM plan",
           "title_pt_BR": "Definir o teaser: formato, datas (W8–W10), página de inscrição e plano SHRM",
-          "due_date": "2026-12-15",
+          "due_date": "2026-12-22",
           "status": "doing",
           "change_note": "Taste Definition - https://docs.google.com/document/d/1vjIF0RkiCqwSulH-fVE7-ljmXpd35fYSWgQ9DtRkIMM/edit?usp=sharing"
         },
         "STL-12": {
           "title_en_CA": "Fix the teaser dates; publish the registration on the STL page",
           "title_pt_BR": "Definir as datas do teaser; publicar a inscrição na página do STL",
-          "due_date": "2026-11-27",
+          "due_date": "2026-12-25",
           "status": "next",
           "change_note": ""
         },
@@ -458,24 +462,24 @@
           "status": "done",
           "change_note": "https://docs.google.com/document/d/1X3QKVu02zlzrIKiEW0FNFhnfgRnS0aA5mDrM_TYPh9U/edit?usp=sharing"
         },
+        "REU-1103-04": {
+          "title_en_CA": "Set up the technical newsletter infrastructure",
+          "title_pt_BR": "Montar a infraestrutura técnica da newsletter",
+          "due_date": "2026-12-29",
+          "status": "next",
+          "change_note": ""
+        },
         "REU-1103-09": {
           "title_en_CA": "Visibility plan with Prosci, IMD and SHRM",
           "title_pt_BR": "Plano de visibilidade com Prosci, IMD e SHRM",
-          "due_date": "2026-12-08",
+          "due_date": "2026-12-22",
           "status": "next",
           "change_note": ""
         },
         "M1110-03": {
           "title_en_CA": "Prepare one strategic blog article for Google",
           "title_pt_BR": "Preparar um artigo estratégico para o blog, voltado ao Google",
-          "due_date": "2026-12-08",
-          "status": "next",
-          "change_note": ""
-        },
-        "M1110-04": {
-          "title_en_CA": "Talk with Mauricio about one-click polls in the newsletter",
-          "title_pt_BR": "Conversar com o Mauricio sobre enquetes de um clique na newsletter",
-          "due_date": "2026-12-08",
+          "due_date": "2026-12-22",
           "status": "next",
           "change_note": ""
         },
@@ -510,7 +514,7 @@
         "M1117-10": {
           "title_en_CA": "Build wireframe of webcasts on the STL Lab in January and February",
           "title_pt_BR": "Montar a estrutura de webcasts sobre o STL Lab em janeiro e fevereiro",
-          "due_date": "2026-12-08",
+          "due_date": "2027-01-12",
           "status": "next",
           "change_note": ""
         },
@@ -524,14 +528,14 @@
         "M1117-13": {
           "title_en_CA": "Finalize and distribute the 3 press releases to journalists",
           "title_pt_BR": "Finalizar e distribuir os 3 press releases aos jornalistas",
-          "due_date": "2026-12-07",
+          "due_date": "2027-01-12",
           "status": "next",
           "change_note": ""
         },
         "M1124-01": {
           "title_en_CA": "Estimate the timeline to launch the newsletter MVP",
           "title_pt_BR": "Estimar o prazo para colocar o MVP da newsletter no ar",
-          "due_date": "2026-12-08",
+          "due_date": "2026-12-22",
           "status": "next",
           "change_note": ""
         },
@@ -562,44 +566,67 @@
           "due_date": "2026-12-22",
           "status": "next",
           "change_note": ""
+        },
+        "M1214-02": {
+          "title_en_CA": "Research ways to obtain credibility seals and certifications",
+          "title_pt_BR": "Pesquisar formas de obter selos e certificações de credibilidade",
+          "due_date": "2026-12-18",
+          "status": "next",
+          "change_note": ""
+        },
+        "M1214-03": {
+          "title_en_CA": "Run the newsletter templates through the agentic review loop with the avatars",
+          "title_pt_BR": "Submeter os templates da newsletter à revisão agêntica em loop com os avatares",
+          "due_date": "2026-12-15",
+          "status": "doing",
+          "change_note": ""
+        },
+        "M1214-04": {
+          "title_en_CA": "Rewrite the approved LinkedIn post in the DCTI corporate voice and resubmit for validation",
+          "title_pt_BR": "Reescrever o post aprovado do LinkedIn em tom corporativo do DCTI e reenviar para validação",
+          "due_date": "2026-12-15",
+          "status": "doing",
+          "change_note": ""
         }
       },
       "summary": {
-        "active": 87,
-        "backlog": 15,
-        "next": 10,
-        "doing": 5,
+        "active": 96,
+        "backlog": 14,
+        "next": 13,
+        "doing": 7,
         "blocked": 2,
-        "late": 4,
-        "done": 55
+        "late": 1,
+        "done": 60
       },
       "completed_last_cycle": [
         {
-          "task_id": "M1117-08",
-          "title_en_CA": "Schedule a January meeting on paid LinkedIn advertising strategy",
-          "title_pt_BR": "Agendar reunião de janeiro sobre a estratégia de anúncios pagos no LinkedIn",
+          "task_id": "MAN-FND-004",
+          "title_en_CA": "",
+          "title_pt_BR": "MVP da Unificação os 3 agentes (dashboard GTM, agente escritor e loop de revisão)",
           "owners": [
             "Rafael"
           ],
-          "done_on": "2026-11-30"
+          "done_on": "2026-12-07"
         },
         {
-          "task_id": "MAN-CNT-003",
-          "title_en_CA": "newsletter branding proposal",
-          "title_pt_BR": "Propor o branding do informativo (newsletter)",
+          "task_id": "MAN-FND-005",
+          "title_en_CA": "",
+          "title_pt_BR": "Reunião com Mauricio (Integração dos agentes)",
           "owners": [
-            "Rafael"
+            "Rafael",
+            "Maurício"
           ],
-          "done_on": "2026-11-30"
+          "done_on": "2026-12-07"
         },
         {
-          "task_id": "REU-1103-03",
-          "title_en_CA": "Propose the newsletter name and design",
-          "title_pt_BR": "Propor o nome e o design da newsletter",
+          "task_id": "REU-1103-12",
+          "title_en_CA": "Align with Scott on the agentic-process idea before taking it to Mauricio",
+          "title_pt_BR": "Alinhar com o Scott a ideia dos processos agênticos antes de levar ao Mauricio",
           "owners": [
-            "Rafael"
+            "Rafael",
+            "Scott"
           ],
-          "done_on": "2026-11-30"
+          "done_on": "2026-12-07"
         }
       ],
       "done_without_date": {
@@ -637,6 +664,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -646,10 +677,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": 1
-          },
-          {
-            "week_start": "2026-11-02",
             "value": 1
           }
         ]
@@ -668,6 +695,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -677,10 +708,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
@@ -699,6 +726,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -708,10 +739,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
@@ -729,6 +756,10 @@
         "change_abs": null,
         "change_pct": null,
         "history": [
+          {
+            "week_start": "2026-11-30",
+            "value": null
+          },
           {
             "week_start": "2026-11-23",
             "value": null
@@ -740,10 +771,6 @@
           {
             "week_start": "2026-11-09",
             "value": 4
-          },
-          {
-            "week_start": "2026-11-02",
-            "value": 2
           }
         ]
       },
@@ -761,6 +788,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -771,10 +802,6 @@
           {
             "week_start": "2026-11-09",
             "value": 2
-          },
-          {
-            "week_start": "2026-11-02",
-            "value": 0
           }
         ]
       },
@@ -792,6 +819,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -801,10 +832,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
@@ -823,6 +850,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -833,10 +864,6 @@
           {
             "week_start": "2026-11-09",
             "value": 1
-          },
-          {
-            "week_start": "2026-11-02",
-            "value": 0
           }
         ]
       },
@@ -854,6 +881,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -863,10 +894,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
@@ -885,6 +912,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -894,10 +925,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
@@ -916,6 +943,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -926,10 +957,6 @@
           {
             "week_start": "2026-11-09",
             "value": 3
-          },
-          {
-            "week_start": "2026-11-02",
-            "value": 0
           }
         ]
       },
@@ -947,6 +974,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -956,10 +987,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
@@ -978,6 +1005,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -987,10 +1018,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
@@ -1009,6 +1036,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -1019,10 +1050,6 @@
           {
             "week_start": "2026-11-09",
             "value": 1
-          },
-          {
-            "week_start": "2026-11-02",
-            "value": 0
           }
         ]
       },
@@ -1040,6 +1067,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -1049,10 +1080,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
@@ -1071,6 +1098,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -1080,10 +1111,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
@@ -1102,6 +1129,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -1112,10 +1143,6 @@
           {
             "week_start": "2026-11-09",
             "value": 3
-          },
-          {
-            "week_start": "2026-11-02",
-            "value": 0
           }
         ]
       },
@@ -1133,6 +1160,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -1142,10 +1173,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
@@ -1164,6 +1191,10 @@
         "change_pct": null,
         "history": [
           {
+            "week_start": "2026-11-30",
+            "value": null
+          },
+          {
             "week_start": "2026-11-23",
             "value": null
           },
@@ -1173,10 +1204,6 @@
           },
           {
             "week_start": "2026-11-09",
-            "value": null
-          },
-          {
-            "week_start": "2026-11-02",
             "value": null
           }
         ]
