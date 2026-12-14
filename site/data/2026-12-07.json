@@ -282,15 +282,15 @@
   "snapshot": {
     "snapshot_date": "2026-12-14",
     "week_start": "2026-12-07",
-    "executing_text_en_CA": "In progress: publish the STL Lab page (STL-03).\nIn progress: define the teaser format, dates and registration page (STL-10).\nIn progress: run the newsletter templates through the agentic review loop (M1214-03).",
-    "executing_text_pt_BR": "Em andamento: publicar a página do STL Lab (STL-03).\nEm andamento: definir formato, datas e página de inscrição do teaser (STL-10).\nEm andamento: submeter os templates da newsletter à revisão agêntica em loop (M1214-03).",
+    "executing_text_en_CA": "Three-agent MVP (GTM dashboard, writer agent, review loop) was completed on 7 December.\nSTL Lab page publication is in progress.\nOutreach to niche media for guest posts is in progress.",
+    "executing_text_pt_BR": "O MVP dos três agentes (dashboard GTM, agente escritor, loop de revisão) foi concluído em 7 de dezembro.\nA publicação da página do STL Lab está em andamento.\nO contato com mídias de nicho para guest posts está em andamento.",
     "how_its_going_status": "Yellow",
-    "how_its_going_text_en_CA": "Yellow: 1 late task and 2 blocked tasks, although 55 of 56 cycle tasks are done.\nNo funnel stage has data this week.",
-    "how_its_going_text_pt_BR": "Amarelo: 1 tarefa atrasada e 2 bloqueadas, embora 55 de 56 tarefas do ciclo estejam concluídas.\nNenhuma etapa do funil tem dados nesta semana.",
-    "what_to_change_text_en_CA": "Unblock the 2 blocked tasks: M1117-03 and M1117-06.\nClose M1124-05, the Bill Fischer interview check, which was due 2026-12-01.\nConnect data sources, since no funnel stage has data.",
-    "what_to_change_text_pt_BR": "Desbloquear as 2 tarefas bloqueadas: M1117-03 e M1117-06.\nConcluir a M1124-05, consulta ao Bill Fischer sobre entrevistas, com prazo em 2026-12-01.\nConectar fontes de dados, pois nenhuma etapa do funil tem dados.",
-    "needs_from_team_en_CA": "Scott to decide on the LinkedIn branding template (M1117-05).\nScott: M1124-05 was due 2026-12-01 and is still open.\nScott: STL-10 teaser definition is due 2026-12-22.",
-    "needs_from_team_pt_BR": "Scott decidir o template de marca do LinkedIn (M1117-05).\nScott: a M1124-05 venceu em 2026-12-01 e continua aberta.\nScott: a definição do teaser (STL-10) vence em 2026-12-22.",
+    "how_its_going_text_en_CA": "Yellow: 55 of 56 tasks in the cycle are done (98.2%), with 1 late and 2 blocked.",
+    "how_its_going_text_pt_BR": "Amarelo: 55 de 56 tarefas do ciclo concluídas (98,2%), com 1 atrasada e 2 bloqueadas.",
+    "what_to_change_text_en_CA": "Connect data sources for the funnel stages, which all have no data.\nUnblock the 2 blocked tasks, M1117-03 and M1117-06.\nM1124-05 (Bill Fischer interview check) was due 1 December and has not started.",
+    "what_to_change_text_pt_BR": "Conectar fontes de dados às etapas do funil, que estão todas sem dados.\nDesbloquear as 2 tarefas bloqueadas, M1117-03 e M1117-06.\nA M1124-05 (consulta ao Bill Fischer sobre entrevistas) venceu em 1º de dezembro e não foi iniciada.",
+    "needs_from_team_en_CA": "Scott: decide on the LinkedIn branding template (M1117-05).\nScott: complete M1124-05, overdue since 1 December.\nScott: STL-10 teaser definition is due 22 December.",
+    "needs_from_team_pt_BR": "Scott: decidir o template de marca do LinkedIn (M1117-05).\nScott: concluir a M1124-05, atrasada desde 1º de dezembro.\nScott: a definição do teaser STL-10 vence em 22 de dezembro.",
     "report_url": "https://dcti-dashboard.vercel.app?week=2026-12-07"
   },
   "kpi": {
@@ -1234,7 +1234,7 @@
         "kpi_name": "report delivered",
         "kpi_value": 0,
         "tracking": "Automated",
-        "last_update": "2026-12-07"
+        "last_update": "2026-12-14"
       }
     ],
     "pillars_all": [
@@ -1323,6 +1323,28 @@
       "AI Transformation / Demo/Trial request",
       "AI Transformation / Sale (revenue)"
     ],
-    "collection": null
+    "collection": {
+      "stages_without_source": [
+        "ISRA / Site visits",
+        "ISRA / White paper download",
+        "ISRA / Newsletter signup",
+        "ISRA / Product page view",
+        "ISRA / Demo/Trial request",
+        "ISRA / Sale (revenue)",
+        "STL Course / Site visits",
+        "STL Course / White paper download",
+        "STL Course / Newsletter signup",
+        "STL Course / Product page view",
+        "STL Course / Demo/Trial request",
+        "STL Course / Sale (revenue)",
+        "AI Transformation / Site visits",
+        "AI Transformation / White paper download",
+        "AI Transformation / Newsletter signup",
+        "AI Transformation / Product page view",
+        "AI Transformation / Demo/Trial request",
+        "AI Transformation / Sale (revenue)"
+      ],
+      "failures": []
+    }
   }
 }
