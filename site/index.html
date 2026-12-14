@@ -112,7 +112,6 @@
   }
 
   /* the 3 boxes: How it's going leads */
-  .boxes { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--card-gap); align-items: stretch; }
   .box { --tone: var(--tone-how); --tone-soft: var(--tone-how-soft); position: relative; overflow: hidden; }
   .box::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--tone); }
   .box-exec { --tone: var(--tone-exec); --tone-soft: var(--tone-exec-soft); }
@@ -130,15 +129,65 @@
   .box-status { margin-bottom: 18px; }
   .forced-note { margin-top: -8px; margin-bottom: 16px; font-size: 0.9375rem; color: var(--muted); }
   .forced-note strong { color: var(--text); }
-  .how-stats { margin-top: 18px; font-size: 0.9375rem; }
-  .how-stats p + p { margin-top: 4px; }
-  .how-count { font-weight: 650; }
-  .how-bar { margin-top: 12px; }
-  .how-bar-head { display: flex; justify-content: space-between; gap: 12px; font-size: 0.875rem; }
-  .how-bar-head strong { font-variant-numeric: tabular-nums; }
-  .how-bar-track { margin-top: 4px; height: 8px; border-radius: 999px; background: #e6ebf1; overflow: hidden; }
-  .how-bar-fill { display: block; height: 100%; background: var(--tone-how); }
-  .how-diff { margin-top: 10px; font-weight: 650; }
+  /* How it's going: one wide card. Left = status + sentence; right = 3 numbers, each in its own cell */
+  .how-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 28px 40px; align-items: start; }
+  .how-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid #e3e8ef; border-radius: 14px; background: #fbfcfe; }
+  .stat { padding: 18px 20px; min-width: 0; }
+  .stat + .stat { border-left: 1px solid #e3e8ef; }
+  .stat-k { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .stat-v { margin-top: 6px; font-size: 2.25rem; font-weight: 750; line-height: 1.05; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .stat-v small { font-size: 1.25rem; font-weight: 650; color: var(--muted); }
+  .stat-sub { margin-top: 4px; font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+  .stat-chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .how-bar { margin-top: 12px; position: relative; }
+  .how-bar-track { height: 8px; border-radius: 999px; background: #e3e8ef; overflow: visible; position: relative; }
+  .how-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--tone-how); }
+  .how-bar-mark { position: absolute; top: -4px; width: 3px; height: 16px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
+
+  /* chips used on task cards and stats; colour is never the only signal (they all carry text) */
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8125rem; font-weight: 650; line-height: 1.5; padding: 1px 9px; border-radius: 999px; border: 1px solid #d3dbe5; background: #f1f4f8; color: #34506e; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chip-late, .chip-blocked { border-color: #e3a3a3; background: #fde8e8; color: #8b1a1a; }
+  .chip-soon { border-color: #e6c66a; background: #fff3d6; color: #6b4a00; }
+  .chip-ok, .chip-done { border-color: #9fd3b2; background: #e7f5ec; color: #14532d; }
+  .chip-doing { border-color: #c7bdf2; background: #eeebfb; color: #44319e; }
+  .chip-next { border-color: #d3dbe5; background: #fff; color: #4a5563; }
+  .chip-owner { border-color: transparent; background: #eef1f5; color: var(--muted); font-weight: 600; }
+  .chip-link { border-color: #9cbde3; background: var(--accent-soft); color: #174a85; text-decoration: none; }
+  .chip-link:hover { background: #d9e7f7; }
+
+  /* activities: week filter + 3 columns */
+  .activities { margin-top: 40px; }
+  .act-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+  .act-top .section-title { margin-bottom: 0; }
+  .week-filter { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 4px; background: #fff; border-radius: 12px; box-shadow: var(--shadow); }
+  .week-filter button {
+    font: inherit; font-size: 0.875rem; font-weight: 600; min-height: 36px; padding: 4px 12px; cursor: pointer;
+    border: 0; border-radius: 9px; background: transparent; color: var(--text); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .week-filter button:hover { background: var(--accent-soft); }
+  .week-filter button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .week-filter .wf-tag { font-size: 0.75rem; font-weight: 600; opacity: 0.8; }
+  .week-filter .wf-n { font-size: 0.75rem; font-weight: 700; min-width: 1.6em; padding: 0 6px; border-radius: 999px; background: #eef1f5; color: var(--muted); text-align: center; }
+  .week-filter button[aria-pressed="true"] .wf-n { background: rgba(255, 255, 255, 0.22); color: #fff; }
+  .act-hint { margin: -4px 0 16px; font-size: 0.875rem; color: var(--muted); }
+  .act-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); align-items: start; }
+  .box-done { --tone: #1f7a43; --tone-soft: #e7f5ec; }
+  .act-col { padding: 24px 22px; }
+  .act-col .box-head { margin-bottom: 14px; }
+  .act-col h2 { font-size: 1.125rem; }
+  .col-count { margin-left: auto; font-size: 0.875rem; font-weight: 700; min-width: 2em; text-align: center; padding: 1px 10px; border-radius: 999px; background: var(--tone-soft); color: var(--tone); font-variant-numeric: tabular-nums; }
+  .grp { margin: 16px 0 8px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .grp::after { content: ""; flex: 1; height: 1px; background: #e6ebf1; }
+  .col-body > .grp:first-child, .col-body > ul:first-child { margin-top: 0; }
+  .tasks { display: flex; flex-direction: column; gap: 8px; }
+  .task { padding: 12px 14px; border: 1px solid #e3e8ef; border-left: 3px solid var(--tone); border-radius: 10px; background: #fff; min-width: 0; }
+  .task-title { font-size: 0.9875rem; line-height: 1.45; font-weight: 550; overflow-wrap: anywhere; }
+  .task-note { margin-top: 4px; font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+  .task-meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .col-empty { color: var(--faint); font-style: italic; font-size: 0.9375rem; padding: 8px 0; }
+  .act-col .more { margin-top: 10px; }
+  .act-col .more > .tasks, .act-col .more > .grp { margin-top: 10px; }
+  .act-col .lines li + li { margin-top: 12px; }
   .more { margin-top: 16px; }
   .more > summary { display: inline-block; font-size: 0.875rem; font-weight: 650; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
   .more > .lines { margin-top: 12px; }
@@ -282,11 +331,6 @@
   .cycle-h { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .cycle-list li.zero .cycle-name, .cycle-list li.zero .cycle-h { color: var(--faint); font-weight: 500; }
 
-  /* ---------- tasks completed in the last cycle (same card as the hours; one group per owner) */
-  .done-note { margin: -8px 0 16px; font-size: 0.875rem; color: var(--muted); }
-  .done-group + .done-group { margin-top: 18px; }
-  .done-group .needs-list { margin-top: 4px; }
-  .done-id { display: block; font-size: 0.8125rem; font-weight: 650; color: var(--muted); }
 
   /* ---------- process health (details) */
   .health { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 40px; }
@@ -297,8 +341,9 @@
 
   /* ---------- responsive */
   @media (max-width: 1000px) {
-    .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .box-how { grid-column: 1 / -1; }
+    .how-hero { grid-template-columns: 1fr; }
+    .act-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .box-done { grid-column: 1 / -1; }
     .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -306,7 +351,9 @@
     :root { --section-gap: 48px; --card-pad: 24px; --card-gap: 18px; }
     .wrap { padding: 28px 20px 56px; }
     .strategy-grid { grid-template-columns: 1fr; gap: 24px; }
-    .boxes, .products { grid-template-columns: minmax(0, 1fr); }
+    .act-board, .products { grid-template-columns: minmax(0, 1fr); }
+    .how-stats { grid-template-columns: 1fr; }
+    .stat + .stat { border-left: 0; border-top: 1px solid #e3e8ef; }
     .cycle-card { grid-template-columns: 1fr; }
     .needs-people { grid-template-columns: 1fr; }
   }
@@ -341,11 +388,14 @@
     html, body { background: #fff; font-size: 10.5pt; line-height: 1.32; }
     .site-header h1 { font-size: 17pt; }
     .strategy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-    .boxes { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) !important; }
+    .how-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) !important; }
+    .act-board { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .how-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .stat + .stat { border-left: 1px solid #e3e8ef !important; border-top: 0 !important; }
     .products { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
     .status-large { font-size: 13pt !important; }
     .needs-people { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    .controls, .details, .more, .more-btn, .timelog-link, .hours-worked, .completed-cycle, .resumo-band, noscript { display: none !important; }
+    .controls, .details, .more, .more-btn, .timelog-link, .hours-worked, .resumo-band, .week-filter, .act-hint, noscript { display: none !important; }
     .wrap { max-width: none; padding: 0; }
     .card, .table-scroll { box-shadow: none; border: 1px solid #c9d1da; border-radius: 8px; padding: 3mm 4.5mm; }
     .site-header h1 { font-size: 17pt; margin-top: 0.5mm; }
@@ -359,8 +409,33 @@
     .strategy-item p { font-size: 10pt; line-height: 1.32; }
     /* paper has no "see more": print the full strategy text (it fits; never cut a sentence) */
     .clamp, .clamp.expanded, .clamp.is-cut { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-    .boxes { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4mm; }
-    .box-how { grid-column: auto; }
+    .how-hero { gap: 2mm 6mm; }
+    .box-done { grid-column: auto; }
+    .act-board { gap: 3.5mm; }
+    .activities { margin-top: 3mm; }
+    .act-top { margin-bottom: 1.5mm; }
+    .act-col { padding: 3mm 3.5mm; }
+    .no-print { display: none !important; }
+    .grp, .task-note { display: none !important; }   /* paper: the 3 most relevant cards per column, no week headings */
+    .act-col .box-head { margin-bottom: 1.5mm; }
+    .act-top .section-title { break-after: avoid; }
+    .stat { padding: 2mm 3mm; }
+    .stat-k { font-size: 8pt; }
+    .stat-v { font-size: 17pt; margin-top: 0.5mm; }
+    .stat-v small { font-size: 10pt; }
+    .stat-sub { font-size: 8.5pt; margin-top: 0.5mm; line-height: 1.25; }
+    .stat-chips { margin-top: 1.2mm; gap: 1mm; }
+    .how-bar { margin-top: 1.2mm; }
+    .how-bar-track { height: 1.6mm; }
+    .how-bar-mark { top: -0.8mm; height: 3.2mm; }
+    .chip { font-size: 8pt; padding: 0 2mm; }
+    .col-count { font-size: 8.5pt; padding: 0 2mm; }
+    .grp { margin: 1.5mm 0 1mm; font-size: 7.5pt; }
+    .tasks { gap: 1mm; }
+    .task { padding: 1.2mm 2.2mm; border-radius: 4px; break-inside: avoid; }
+    .task-title { font-size: 9pt; line-height: 1.25; }
+    .task-note { font-size: 8pt; margin-top: 0.3mm; }
+    .task-meta { margin-top: 0.8mm; gap: 1mm; }
     .box { break-inside: avoid; padding-top: 4mm; }
     .box::before { height: 1.2mm; }
     .box-head { margin-bottom: 2mm; gap: 2.5mm; }
@@ -408,13 +483,6 @@
     .has-tasks .box-head { margin-bottom: 1.5mm; }
     .has-tasks .box-status { margin-bottom: 1.5mm; }
     .has-tasks .forced-note { margin: 0 0 1.5mm; font-size: 9pt; }
-    .has-tasks .how-stats { margin-top: 2mm; font-size: 9.5pt; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 5mm; }
-    .has-tasks .how-stats > p { grid-column: 1 / -1; }
-    .has-tasks .how-stats p + p { margin-top: 0.5mm; }
-    .has-tasks .how-bar { margin-top: 1mm; }
-    .has-tasks .how-bar-head { font-size: 9pt; }
-    .has-tasks .how-bar-track { margin-top: 0.6mm; height: 1.6mm; }
-    .has-tasks .how-diff { margin-top: 1.2mm; }
     .has-tasks .needs { margin-top: 2.5mm; padding: 1.2mm 4mm; }
     .has-tasks .needs-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 2.5mm; }
     .has-tasks .needs-body, .has-tasks .needs h2 { font-size: 9.5pt; }
@@ -470,8 +538,9 @@
       </section>
 
       <div class="main-section">
-        <div class="boxes">
-          <article class="card box box-how" aria-labelledby="box-how-title">
+        <!-- How it's going: status and the sentence on the left, the numbers on the right -->
+        <article class="card box box-how how-hero" aria-labelledby="box-how-title">
+          <div class="how-main">
             <div class="box-head">
               <span class="box-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
               <h2 id="box-how-title"></h2>
@@ -480,25 +549,46 @@
             <p class="forced-note" id="box-how-forced" hidden></p>
             <ul class="lines" id="box-how"></ul>
             <div id="box-how-more"></div>
-            <div class="how-stats" id="box-how-tasks" hidden></div>
-          </article>
-          <article class="card box box-exec" aria-labelledby="box-executing-title">
-            <div class="box-head">
-              <span class="box-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg></span>
-              <h2 id="box-executing-title"></h2>
+          </div>
+          <div class="how-stats" id="box-how-tasks" hidden></div>
+        </article>
+
+        <!-- Activities: completed / executing / to change, filtered by week (the work cycle is weekly) -->
+        <section class="activities" aria-labelledby="act-title">
+          <div class="act-top">
+            <h2 class="section-title" id="act-title"></h2>
+            <div class="week-filter" id="act-filter" role="group" aria-labelledby="act-filter-label" hidden>
+              <span class="visually-hidden" id="act-filter-label"></span>
             </div>
-            <ul class="lines" id="box-executing"></ul>
-            <div id="box-executing-more"></div>
-          </article>
-          <article class="card box box-change" aria-labelledby="box-change-title">
-            <div class="box-head">
-              <span class="box-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M4 11a8 8 0 0 1 14-4.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 13a8 8 0 0 1-14 4.6L4 15"/><path d="M4 20v-5h5"/></svg></span>
-              <h2 id="box-change-title"></h2>
-            </div>
-            <ul class="lines" id="box-change"></ul>
-            <div id="box-change-more"></div>
-          </article>
-        </div>
+          </div>
+          <p class="act-hint" id="act-hint" hidden></p>
+          <div class="act-board">
+            <article class="card box act-col box-done" aria-labelledby="act-done-title" id="act-done">
+              <div class="box-head">
+                <span class="box-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg></span>
+                <h2 id="act-done-title"></h2>
+                <span class="col-count" id="act-done-count"></span>
+              </div>
+              <div class="col-body" id="act-done-list"></div>
+            </article>
+            <article class="card box act-col box-exec" aria-labelledby="box-executing-title">
+              <div class="box-head">
+                <span class="box-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg></span>
+                <h2 id="box-executing-title"></h2>
+                <span class="col-count" id="act-exec-count"></span>
+              </div>
+              <div class="col-body" id="act-exec-list"></div>
+            </article>
+            <article class="card box act-col box-change" aria-labelledby="box-change-title">
+              <div class="box-head">
+                <span class="box-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><path d="M4 11a8 8 0 0 1 14-4.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 13a8 8 0 0 1-14 4.6L4 15"/><path d="M4 20v-5h5"/></svg></span>
+                <h2 id="box-change-title"></h2>
+                <span class="col-count" id="act-change-count"></span>
+              </div>
+              <div class="col-body" id="act-change-list"></div>
+            </article>
+          </div>
+        </section>
         <aside class="card needs" id="needs" aria-labelledby="needs-title" hidden>
           <div class="needs-head">
             <span class="box-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></svg></span>
@@ -514,24 +604,6 @@
       <section class="main-funnel" aria-labelledby="main-funnel-title">
         <h2 class="section-title" id="main-funnel-title"></h2>
         <div class="products" id="main-funnel"></div>
-      </section>
-
-      <!-- tasks completed in the last closed cycle (kpi.tasks.completed_last_cycle), read-only, never printed. Weeks without the field hide it. -->
-      <section class="completed-cycle" id="done-section" aria-labelledby="done-title" hidden>
-        <h2 class="section-title" id="done-title"></h2>
-        <p class="done-note" id="done-note"></p>
-        <div class="card cycle-card">
-          <div>
-            <p class="cycle-k" id="done-k"></p>
-            <p class="cycle-range" id="done-range"></p>
-            <p class="cycle-value" id="done-value"></p>
-            <p class="cycle-total-label" id="done-total-label"></p>
-          </div>
-          <div>
-            <p class="cycle-msg" id="done-msg" hidden></p>
-            <div class="done-groups" id="done-groups"></div>
-          </div>
-        </div>
       </section>
 
       <!-- hours worked: aggregate only (total and per group), never printed (the A4 page is full) -->
@@ -679,9 +751,37 @@
     'label.done_total_many':   { 'en-CA': 'tasks completed', 'pt-BR': 'tarefas concluídas' },
     'label.done_none':         { 'en-CA': 'No tasks completed in this cycle.', 'pt-BR': 'Nenhuma tarefa concluída neste ciclo.' },
     'label.done_no_owner':     { 'en-CA': 'No owner', 'pt-BR': 'Sem responsável' },
-    'label.done_on':           { 'en-CA': 'done {date}', 'pt-BR': 'concluída {date}' }
+    'label.done_on':           { 'en-CA': 'done {date}', 'pt-BR': 'concluída {date}' },
+    'label.activities':        { 'en-CA': 'Activities by week', 'pt-BR': 'Atividades por semana' },
+    'label.week_filter':       { 'en-CA': 'Show the week', 'pt-BR': 'Mostrar a semana' },
+    'label.all_weeks':         { 'en-CA': 'All', 'pt-BR': 'Todas' },
+    'label.week_last':         { 'en-CA': 'last week', 'pt-BR': 'semana passada' },
+    'label.week_this':         { 'en-CA': 'this week', 'pt-BR': 'esta semana' },
+    'label.week_next':         { 'en-CA': 'next week', 'pt-BR': 'próxima' },
+    'label.week_earlier':      { 'en-CA': 'Before {date}', 'pt-BR': 'Antes de {date}' },
+    'label.week_later':        { 'en-CA': 'After {date}', 'pt-BR': 'Depois de {date}' },
+    'label.week_none':         { 'en-CA': 'No due date', 'pt-BR': 'Sem prazo' },
+    'label.done_col':          { 'en-CA': 'Completed', 'pt-BR': 'Concluídas' },
+    'label.col_empty':         { 'en-CA': 'Nothing in this week.', 'pt-BR': 'Nada nesta semana.' },
+    'label.col_empty_all':     { 'en-CA': 'Nothing to list.', 'pt-BR': 'Nada a listar.' },
+    'label.done_later':        { 'en-CA': 'Tasks completed this week show up in the next update.', 'pt-BR': 'As concluídas desta semana aparecem na próxima atualização.' },
+    'label.act_hint':          { 'en-CA': 'Completed: by completion date. Executing and To change: by due date.', 'pt-BR': 'Concluídas: pela data de conclusão. Executando e O que mudar: pelo prazo.' },
+    'label.status_doing':      { 'en-CA': 'In progress', 'pt-BR': 'Em andamento' },
+    'label.status_next':       { 'en-CA': 'Next', 'pt-BR': 'Próxima' },
+    'label.status_done':       { 'en-CA': 'Done', 'pt-BR': 'Concluída' },
+    'label.stat_cycle':        { 'en-CA': 'Cycle', 'pt-BR': 'Ciclo' },
+    'label.stat_cycle_sub':    { 'en-CA': 'tasks of the cycle completed', 'pt-BR': 'tarefas do ciclo concluídas' },
+    'label.blocked_one':       { 'en-CA': '{n} blocked', 'pt-BR': '{n} bloqueada' },
+    'label.blocked_many':      { 'en-CA': '{n} blocked', 'pt-BR': '{n} bloqueadas' },
+    'label.stat_gtm':          { 'en-CA': 'Original GTM', 'pt-BR': 'GTM original' },
+    'label.stat_gtm_sub':      { 'en-CA': 'completed · expected by {date}: {pct}', 'pt-BR': 'concluído · previsto até {date}: {pct}' },
+    'label.stat_meetings_sub': { 'en-CA': 'new tasks from meetings', 'pt-BR': 'tarefas novas de reuniões' },
+    'label.more_print':        { 'en-CA': '+{n} more', 'pt-BR': '+{n} outras' }
   };
   var MAX_BOX_ITEMS = 3;
+  var MAX_COL_ITEMS = 5;   // task cards per column before "See more"
+  var MAX_PRINT_ITEMS = 3; // task cards per column on paper
+  var WEEKS_AROUND = 2;    // week chips: up to 2 weeks before and after the current one; the rest are grouped
   // Main screen: sales-focused funnel (technical stage keys from kpi.funnel[].stage)
   var MAIN_STAGES = ['Site visits', 'Demo/Trial request', 'Sale (revenue)'];
   var TARGET_STATUSES = ['Green', 'Yellow', 'Red'];   // Gray = no target: the main table shows no badge
@@ -694,7 +794,7 @@
   var WEEK_RE = /^\d{4}-\d{2}-\d{2}$/;
 
   // notice = { kind, vars } shown above the content; re-rendered when the language changes
-  var state = { lang: null, data: null, weeks: [], file: null, missing: {}, notice: null };
+  var state = { lang: null, data: null, weeks: [], file: null, missing: {}, notice: null, weekFilter: 'all', history: {} };
 
   // ---------- small helpers
   function $(id) { return document.getElementById(id); }
@@ -893,12 +993,10 @@
       sb.appendChild(item);
     });
 
-    // boxes (at most 3 items visible each)
+    // How it's going (status + AI sentence + numbers) and the activities board.
     // Weeks with kpi.tasks use the task lists; older weeks keep the AI texts.
     var tasks = isObj(kpi.tasks) ? kpi.tasks : null;
     $('content').classList.toggle('has-tasks', !!tasks);   // print-only: tighter A4 layout for the task format
-    $('box-executing-title').textContent = L('box.executing');
-    boxLines($('box-executing'), tasks ? executingLines(tasks, kpi) : aiText(snap, 'executing_text'));
     $('box-how-title').textContent = L('box.how_its_going');
     var hs = $('box-how-status');
     clear(hs);
@@ -906,13 +1004,11 @@
     renderForced(tasks);
     boxLines($('box-how'), tasks ? (splitLines(aiText(snap, 'how_its_going_text'))[0] || '') : aiText(snap, 'how_its_going_text'));
     renderHowTasks(tasks);
-    $('box-change-title').textContent = L('box.what_to_change');
-    boxLines($('box-change'), tasks ? toChangeLines(tasks) : aiText(snap, 'what_to_change_text'));
+    renderBoard(tasks, kpi, snap);
     // needs from the team: one section per person (weeks with kpi.tasks); older weeks keep the AI text
     renderNeeds(tasks, tasks ? [] : splitLines(aiText(snap, 'needs_from_team')));
 
     renderMainFunnel(kpi);
-    renderCompleted(tasks, kpi);
     renderCycle();
     $('details-summary').textContent = uiText('label.see_details');
     $('timelog-link').textContent = uiText('label.time_log');
@@ -968,43 +1064,6 @@
     var allPeople = parts.length && parts.every(function (p) { return names[p.trim().toLowerCase()]; });
     if (!allPeople) return title;
     return m[2].charAt(0).toLocaleUpperCase() + m[2].slice(1);
-  }
-  function executingLines(t, kpi) {
-    var ex = isObj(t.executing) ? t.executing : {};
-    var ws = str(kpi && kpi.week_start), we = str(kpi && kpi.week_end);
-    // "This week:" only when the due date falls in the reported week; tasks without one get no prefix.
-    var out = arr(ex.this_week).map(function (id) {
-      var due = str(taskItem(t, id).due_date);
-      var inWeek = !!due && !!ws && !!we && due >= ws && due <= we;
-      return (inWeek ? uiText('label.tasks_this_week') + ': ' : '') + bareTitle(t, id);
-    })
-      .concat(arr(ex.next_week).map(function (id) { return uiText('label.tasks_next_week') + ': ' + bareTitle(t, id); }));
-    return (out.length ? out : [uiText('label.tasks_none')]).join('\n');
-  }
-  function toChangeLines(t) {
-    var out = arr(t.to_change).map(function (id) {
-      var it = taskItem(t, id), why = [];
-      if (it.status === 'blocked') why.push(uiText('label.task_blocked'));
-      if (it.due_date && it.due_date < str(t.base_date) && it.status !== 'done') why.push(fill(uiText('label.task_late'), { date: shortDate(it.due_date) }));
-      var line = oneLine(taskTitle(t, id));
-      var note = it.change_note ? noteParts(oneLine(it.change_note)) : null;
-      if (note && !note.urls.length) why.push(note.text);
-      if (!note || !note.urls.length) return line + (why.length ? ' (' + why.join(' · ') + ')' : '');
-      // Note with a URL: the text without it, then a short link per URL (display only; change_note is unchanged).
-      // "Title (Blocked · See the brief open document)"; a note that is only the URL: "Title (open document)".
-      if (note.text) why.push(note.text);
-      var frag = document.createDocumentFragment();
-      frag.appendChild(document.createTextNode(line + ' (' + (why.length ? why.join(' · ') + ' ' : '')));
-      note.urls.forEach(function (u, i) {
-        if (i) frag.appendChild(document.createTextNode(' · '));
-        var a = el('a', 'note-link', uiText('label.open_document'));
-        a.href = u; a.target = '_blank'; a.rel = 'noopener';
-        frag.appendChild(a);
-      });
-      frag.appendChild(document.createTextNode(')'));
-      return frag;
-    });
-    return out.length ? out : [uiText('label.tasks_none')];
   }
   // "See the brief: https://docs.google.com/..." -> { text: 'See the brief', urls: ['https://docs.google.com/...'] }
   function noteParts(s) {
@@ -1147,36 +1206,283 @@
     box.appendChild(document.createTextNode(str(t.forced_reason) + ' · ' + fill(uiText('label.forced_rule'), { color: L('status.' + slug(t.auto_color)) })));
   }
   function plural(base, n) { return uiText(base + (n === 1 ? '_one' : '_many')); }
-  function progressBar(label, pct) {
-    var wrap = el('div', 'how-bar');
-    var head = el('div', 'how-bar-head');
-    head.appendChild(el('span', null, label));
-    head.appendChild(el('strong', null, isNum(pct) ? fmtNumber(pct) + '%' : DASH));
-    wrap.appendChild(head);
-    var track = el('div', 'how-bar-track');
-    track.setAttribute('aria-hidden', 'true');   // the number above says the same
-    var fill_ = el('span', 'how-bar-fill');
-    fill_.style.width = (isNum(pct) ? Math.max(0, Math.min(100, pct)) : 0) + '%';
-    track.appendChild(fill_);
-    wrap.appendChild(track);
-    return wrap;
+  function stat(key, value, sub) {
+    var c = el('div', 'stat');
+    c.appendChild(el('p', 'stat-k', key));
+    var v = el('p', 'stat-v');
+    if (value && value.nodeType) v.appendChild(value); else v.textContent = value;
+    c.appendChild(v);
+    if (sub) c.appendChild(el('p', 'stat-sub', sub));
+    return c;
   }
+  function chip(cls, text, title) {
+    var c = el('span', 'chip' + (cls ? ' chip-' + cls : ''), text);
+    if (title) c.title = title;
+    return c;
+  }
+  // 3 cells: cycle (x/y + late/blocked), original GTM (done vs. expected, one bar with a marker), meetings (+new / done)
   function renderHowTasks(t) {
     var box = $('box-how-tasks');
     clear(box);
     box.hidden = !t;
     if (!t) return;
     var c = isObj(t.cycle) ? t.cycle : {}, g = isObj(t.gtm_original) ? t.gtm_original : {}, m = isObj(t.meeting_tasks) ? t.meeting_tasks : {};
-    var late = isNum(t.late_count) ? t.late_count : 0;
-    box.appendChild(el('p', 'how-count', fill(uiText('label.cycle_progress'), { x: fmtNumber(c.done), y: fmtNumber(c.total) }) + ' · ' + fill(plural('label.late', late), { n: fmtNumber(late) })));
-    box.appendChild(progressBar(uiText('label.gtm_done'), g.done_pct));
-    box.appendChild(progressBar(fill(uiText('label.gtm_expected'), { date: shortDate(t.cycle_end) }), g.expected_pct));
+    var late = isNum(t.late_count) ? t.late_count : 0, blocked = isNum(t.blocked_count) ? t.blocked_count : 0;
+
+    var v1 = document.createDocumentFragment();
+    v1.appendChild(document.createTextNode(fmtNumber(c.done)));
+    v1.appendChild(el('small', null, ' / ' + fmtNumber(c.total)));
+    var s1 = stat(uiText('label.stat_cycle'), v1, uiText('label.stat_cycle_sub'));
+    var ch1 = el('div', 'stat-chips');
+    ch1.appendChild(chip(late ? 'late' : 'ok', fill(plural('label.late', late), { n: fmtNumber(late) })));
+    ch1.appendChild(chip(blocked ? 'blocked' : 'ok', fill(plural('label.blocked', blocked), { n: fmtNumber(blocked) })));
+    s1.appendChild(ch1);
+    box.appendChild(s1);
+
+    var pct = isNum(g.done_pct) ? fmtNumber(g.done_pct) + '%' : DASH;
+    var exp = isNum(g.expected_pct) ? fmtNumber(g.expected_pct) + '%' : DASH;
+    var s2 = stat(uiText('label.stat_gtm'), pct, fill(uiText('label.stat_gtm_sub'), { date: shortDate(t.cycle_end), pct: exp }));
+    var bar = el('div', 'how-bar');
+    var track = el('div', 'how-bar-track');
+    track.setAttribute('aria-hidden', 'true');   // the numbers say the same
+    var f = el('span', 'how-bar-fill');
+    f.style.width = (isNum(g.done_pct) ? Math.max(0, Math.min(100, g.done_pct)) : 0) + '%';
+    track.appendChild(f);
+    if (isNum(g.expected_pct)) {
+      var mk = el('span', 'how-bar-mark');
+      mk.style.left = Math.max(0, Math.min(100, g.expected_pct)) + '%';
+      track.appendChild(mk);
+    }
+    bar.appendChild(track);
+    s2.appendChild(bar);
     if (isNum(g.diff_points)) {
       var points = fmtNumber(Math.abs(g.diff_points));
-      box.appendChild(el('p', 'how-diff', g.diff_points > 0 ? fill(uiText('label.gtm_ahead'), { n: points }) : (g.diff_points < 0 ? fill(uiText('label.gtm_behind'), { n: points }) : uiText('label.gtm_on_plan'))));
+      var ch2 = el('div', 'stat-chips');
+      ch2.appendChild(g.diff_points > 0 ? chip('ok', fill(uiText('label.gtm_ahead'), { n: points }))
+        : (g.diff_points < 0 ? chip('late', fill(uiText('label.gtm_behind'), { n: points })) : chip('ok', '✓ ' + uiText('label.gtm_on_plan'))));
+      s2.appendChild(ch2);
     }
+    box.appendChild(s2);
+
     var added = isNum(m.added) ? m.added : 0, done = isNum(m.done) ? m.done : 0;
-    box.appendChild(el('p', null, uiText('label.meeting_title') + ': ' + fill(plural('label.meeting_new', added), { n: fmtNumber(added) }) + ', ' + fill(plural('label.meeting_done', done), { n: fmtNumber(done) })));
+    var s3 = stat(uiText('label.meeting_title'), '+' + fmtNumber(added), uiText('label.stat_meetings_sub'));
+    var ch3 = el('div', 'stat-chips');
+    ch3.appendChild(chip('done', fill(plural('label.meeting_done', done), { n: fmtNumber(done) })));
+    s3.appendChild(ch3);
+    box.appendChild(s3);
+  }
+
+  // ---------- activities board: Completed / Executing / To change, filtered by week.
+  // Week of a task = Monday of done_on (completed) or of due_date (open). The current week is the one of base_date.
+  // Completed tasks come from completed_last_cycle of this week's file and of the 3 previous files (loaded on demand).
+  function isoDay(d) { return d.toISOString().slice(0, 10); }
+  function mondayOf(iso) {
+    var d = parseDate(iso);
+    if (!d) return '';
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    return isoDay(d);
+  }
+  function addDays(iso, n) { var d = parseDate(iso); d.setUTCDate(d.getUTCDate() + n); return isoDay(d); }
+  function weekRangeShort(ws) {
+    var a = parseDate(ws), b = parseDate(addDays(ws, 6));
+    try {
+      // "7–13 dez." in one month; "28 dez. – 3 jan." across months (never the year: the chips stay short)
+      if (a.getUTCMonth() === b.getUTCMonth()) return a.getUTCDate() + '–' + shortDate(addDays(ws, 6));
+      return shortDate(ws) + ' – ' + shortDate(addDays(ws, 6));
+    } catch (e) { return ws; }
+  }
+  // bucket key: a Monday (YYYY-MM-DD), 'earlier', 'later' or 'none'
+  function bucketOf(iso, cur) {
+    var m = mondayOf(iso);
+    if (!m) return 'none';
+    if (m < addDays(cur, -7 * WEEKS_AROUND)) return 'earlier';
+    if (m > addDays(cur, 7 * WEEKS_AROUND)) return 'later';
+    return m;
+  }
+  function bucketOrder(k) { return k === 'earlier' ? '0' : k === 'later' ? '8' : k === 'none' ? '9' : '1' + k; }
+  function bucketLabel(k, cur) {
+    if (k === 'none') return uiText('label.week_none');
+    if (k === 'earlier') return fill(uiText('label.week_earlier'), { date: shortDate(addDays(cur, -7 * WEEKS_AROUND)) });
+    if (k === 'later') return fill(uiText('label.week_later'), { date: shortDate(addDays(cur, 7 * WEEKS_AROUND + 6)) });
+    return weekRangeShort(k);
+  }
+  function bucketTag(k, cur) {
+    if (k === cur) return uiText('label.week_this');
+    if (k === addDays(cur, -7)) return uiText('label.week_last');
+    if (k === addDays(cur, 7)) return uiText('label.week_next');
+    return '';
+  }
+  // completed tasks of the shown week and of up to 3 earlier files (state.history: file -> list | 'loading' | 'failed')
+  function doneHistory(t) {
+    var seen = {}, out = [];
+    function add(list) {
+      arr(list).filter(function (x) { return isObj(x) && str(x.task_id); }).forEach(function (x) {
+        if (seen[x.task_id]) return;
+        seen[x.task_id] = true;
+        out.push(x);
+      });
+    }
+    add(t.completed_last_cycle);
+    var i = -1;
+    state.weeks.forEach(function (w, j) { if (w.file === state.file) i = j; });
+    if (i >= 0) state.weeks.slice(i + 1, i + 4).forEach(function (w) { if (Array.isArray(state.history[w.file])) add(state.history[w.file]); });
+    return out;
+  }
+  function loadDoneHistory() {
+    var i = -1;
+    state.weeks.forEach(function (w, j) { if (w.file === state.file) i = j; });
+    if (i < 0) return;
+    state.weeks.slice(i + 1, i + 4).forEach(function (w) {
+      if (state.history[w.file] !== undefined) return;
+      state.history[w.file] = 'loading';
+      getJSON('data/' + w.file).then(function (d) {
+        var t = isObj(d) && isObj(d.kpi) && isObj(d.kpi.tasks) ? d.kpi.tasks : {};
+        state.history[w.file] = arr(t.completed_last_cycle);
+      }, function () { state.history[w.file] = 'failed'; }).then(function () {
+        var k = state.data && isObj(state.data.kpi) && isObj(state.data.kpi.tasks) ? state.data.kpi.tasks : null;
+        if (k) renderBoard(k, state.data.kpi, state.data.snapshot || {});
+      });
+    });
+  }
+  function noteNodes(note) {   // change_note: plain text + one "open document" chip per URL
+    var p = noteParts(oneLine(note));
+    return { text: p.text, links: p.urls.map(function (u) {
+      var a = el('a', 'chip chip-link', uiText('label.open_document') + ' ↗');
+      a.href = u; a.target = '_blank'; a.rel = 'noopener';
+      return a;
+    }) };
+  }
+  function dueChip(due, base) {
+    if (!due) return chip('next', uiText('label.task_no_due'));
+    var diff = dayDiff(due, base);
+    if (diff !== null && diff < 0) return chip('late', fill(uiText('label.task_late'), { date: tagDate(due) }));
+    var c = chip(diff !== null && diff <= NEEDS_SOON_DAYS ? 'soon' : '', fill(uiText('label.task_due'), { date: tagDate(due) }));
+    if (diff !== null && diff <= NEEDS_SOON_DAYS) c.title = uiText('label.due_soon');
+    return c;
+  }
+  function taskCard(title, note, chips) {
+    var li = el('li', 'task');
+    li.appendChild(el('p', 'task-title', title));
+    if (note) li.appendChild(el('p', 'task-note', note));
+    if (chips.length) {
+      var meta = el('div', 'task-meta');
+      chips.forEach(function (c) { meta.appendChild(c); });
+      li.appendChild(meta);
+    }
+    return li;
+  }
+  function boardModel(t, kpi) {
+    var base = str(t.base_date) || str(kpi.week_end), cur = mondayOf(base) || mondayOf(kpi.week_start);
+    var col = COL[state.lang], alt = col === 'pt_BR' ? 'en_CA' : 'pt_BR';
+    var done = doneHistory(t).map(function (x) {
+      var chips = [chip('done', '✓ ' + tagDate(x.done_on))];
+      var owners = arr(x.owners).map(ownerName).filter(function (n, i, a) { return n && a.indexOf(n) === i; });
+      if (owners.length) chips.push(chip('owner', owners.join(', ')));
+      return { key: bucketOf(x.done_on, cur), date: str(x.done_on), node: function () { return taskCard(oneLine(x['title_' + col] || x['title_' + alt] || x.task_id), '', chips); } };
+    });
+    var ex = isObj(t.executing) ? t.executing : {};
+    var exec = arr(ex.this_week).map(function (id) { return [id, 'doing']; }).concat(arr(ex.next_week).map(function (id) { return [id, 'next']; })).map(function (p) {
+      var it = taskItem(t, p[0]), due = str(it.due_date);
+      return { key: bucketOf(due, cur), date: due || '9999', node: function () {
+        return taskCard(bareTitle(t, p[0]), '', [chip(p[1], uiText(p[1] === 'doing' ? 'label.status_doing' : 'label.status_next')), dueChip(due, base)]);
+      } };
+    });
+    var change = arr(t.to_change).map(function (id) {
+      var it = taskItem(t, id), due = str(it.due_date);
+      return { key: bucketOf(due, cur), date: due || '9999', node: function () {
+        var chips = [];
+        if (it.status === 'blocked') chips.push(chip('blocked', uiText('label.task_blocked')));
+        if (it.status === 'done') chips.push(chip('done', uiText('label.status_done')));
+        else chips.push(dueChip(due, base));
+        var n = it.change_note ? noteNodes(it.change_note) : { text: '', links: [] };
+        return taskCard(oneLine(taskTitle(t, id)), n.text, chips.concat(n.links));
+      } };
+    });
+    done.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });   // newest first
+    [exec, change].forEach(function (l) { l.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }); });   // soonest first
+    return { cur: cur, done: done, exec: exec, change: change };
+  }
+  // One column: cards (grouped by week under "All"), the first MAX_COL_ITEMS visible, the rest under "See more".
+  function renderColumn(host, countEl, items, filter, cur, emptyText) {
+    clear(host);
+    var list = filter === 'all' ? items : items.filter(function (x) { return x.key === filter; });
+    countEl.textContent = fmtNumber(list.length);
+    if (!list.length) { host.appendChild(el('p', 'col-empty', emptyText)); return; }
+    var target = host, ul = null, lastKey = null, shown = 0, det = null;
+    list.forEach(function (x) {
+      if (shown === MAX_COL_ITEMS && !det) {
+        det = el('details', 'more');
+        det.appendChild(el('summary', null, uiText('label.see_more') + ' (+' + fmtNumber(list.length - MAX_COL_ITEMS) + ')'));
+        host.appendChild(det);
+        target = det; ul = null;
+      }
+      if (filter === 'all' && x.key !== lastKey) {
+        var tag = bucketTag(x.key, cur);
+        target.appendChild(el('p', 'grp' + (shown >= MAX_PRINT_ITEMS ? ' no-print' : ''), bucketLabel(x.key, cur) + (tag ? ' · ' + tag : '')));
+        ul = null;
+      }
+      lastKey = x.key;
+      if (!ul) { ul = el('ul', 'tasks'); target.appendChild(ul); }
+      var card = x.node();
+      if (shown >= MAX_PRINT_ITEMS) card.classList.add('no-print');
+      ul.appendChild(card);
+      shown++;
+    });
+    // paper: the first MAX_PRINT_ITEMS cards and a "+N more" line (the A4 page has no room for more)
+    if (list.length > MAX_PRINT_ITEMS) host.appendChild(el('p', 'print-more', fill(uiText('label.more_print'), { n: fmtNumber(list.length - MAX_PRINT_ITEMS) })));
+  }
+  function renderBoard(t, kpi, snap) {
+    $('act-title').textContent = uiText('label.activities');
+    $('act-done-title').textContent = uiText('label.done_col');
+    $('box-executing-title').textContent = L('box.executing');
+    $('box-change-title').textContent = L('box.what_to_change');
+    var filterBox = $('act-filter'), hint = $('act-hint');
+    $('act-done').hidden = !t;
+    filterBox.hidden = !t;
+    hint.hidden = !t;
+    if (!t) {   // older weeks: the AI texts, one list per box
+      [['act-exec-list', 'act-exec-count', aiText(snap, 'executing_text')], ['act-change-list', 'act-change-count', aiText(snap, 'what_to_change_text')]].forEach(function (b) {
+        var host = $(b[0]);
+        clear(host);
+        $(b[1]).textContent = '';
+        var ul = el('ul', 'lines');
+        var parts = splitLines(b[2]);
+        if (!parts.length) ul.appendChild(el('li', 'empty', DASH));
+        parts.forEach(function (p) { ul.appendChild(el('li', null, p)); });
+        host.appendChild(ul);
+      });
+      return;
+    }
+    if (state.weeks.length) loadDoneHistory();
+    var m = boardModel(t, kpi);
+    // chips: every week that has something, in date order, plus "All"
+    var counts = {};
+    m.done.concat(m.exec, m.change).forEach(function (x) { counts[x.key] = (counts[x.key] || 0) + 1; });
+    if (!counts[m.cur]) counts[m.cur] = 0;   // the current week is always offered
+    var keys = Object.keys(counts).sort(function (a, b) { return bucketOrder(a) < bucketOrder(b) ? -1 : 1; });
+    if (state.weekFilter !== 'all' && keys.indexOf(state.weekFilter) < 0) state.weekFilter = 'all';
+    clear(filterBox);
+    var lbl = el('span', 'visually-hidden', uiText('label.week_filter'));
+    lbl.id = 'act-filter-label';
+    filterBox.appendChild(lbl);
+    function addBtn(key, text, tag, n) {
+      var b = el('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', state.weekFilter === key ? 'true' : 'false');
+      b.appendChild(el('span', null, text));
+      if (tag) b.appendChild(el('span', 'wf-tag', tag));
+      b.appendChild(el('span', 'wf-n', fmtNumber(n)));
+      b.addEventListener('click', function () { state.weekFilter = key; renderBoard(t, kpi, snap); });
+      filterBox.appendChild(b);
+    }
+    addBtn('all', uiText('label.all_weeks'), '', m.done.length + m.exec.length + m.change.length);
+    keys.forEach(function (k) { addBtn(k, bucketLabel(k, m.cur), bucketTag(k, m.cur), counts[k]); });
+    hint.textContent = uiText('label.act_hint');
+    var f = state.weekFilter, empty = uiText(f === 'all' ? 'label.col_empty_all' : 'label.col_empty');
+    var doneEmpty = (f !== 'all' && f !== 'earlier' && f >= m.cur) || f === 'later' ? uiText('label.done_later') : empty;
+    renderColumn($('act-done-list'), $('act-done-count'), m.done, f, m.cur, doneEmpty);
+    renderColumn($('act-exec-list'), $('act-exec-count'), m.exec, f, m.cur, empty);
+    renderColumn($('act-change-list'), $('act-change-count'), m.change, f, m.cur, empty);
   }
 
   // Main screen funnel: one card per product; Site visits -> Demo/Trial request -> Sale (revenue).
@@ -1543,60 +1849,6 @@
       list.appendChild(li);
     });
     list.hidden = false;
-  }
-
-  // ---------- tasks completed in the last closed cycle (Monday to Sunday of the snapshot week, by done_on).
-  // One group per owner (names merged like "Pedidos ao time"); a task with two owners shows under both, the total counts it once.
-  function renderCompleted(t, kpi) {
-    var list = t && Array.isArray(t.completed_last_cycle) ? t.completed_last_cycle.filter(function (x) { return isObj(x) && str(x.task_id); }) : null;
-    $('done-section').hidden = !list;
-    if (!list) return;
-    var ws = WEEK_RE.test(str(t.cycle_start)) ? t.cycle_start : cycleWeekStart();
-    $('done-title').textContent = uiText('label.done_title');
-    $('done-note').textContent = uiText('label.done_note');
-    $('done-k').textContent = uiText('label.done_cycle');
-    $('done-range').textContent = cycleRange(ws);
-    $('done-value').textContent = fmtNumber(list.length);
-    $('done-total-label').textContent = uiText(list.length === 1 ? 'label.done_total_one' : 'label.done_total_many');
-    var box = $('done-groups'), msg = $('done-msg');
-    clear(box);
-    msg.hidden = list.length > 0;
-    msg.textContent = uiText('label.done_none');
-    var groups = [], byName = {}, noOwner = uiText('label.done_no_owner');
-    list.forEach(function (x) {
-      var names = arr(x.owners).map(ownerName).filter(Boolean);
-      if (!names.length) names = [noOwner];
-      names.filter(function (n, i) { return names.indexOf(n) === i; }).forEach(function (n) {
-        if (!byName[n]) { byName[n] = { name: n, items: [] }; groups.push(byName[n]); }
-        byName[n].items.push(x);
-      });
-    });
-    groups.sort(function (a, b) { return (a.name === noOwner) - (b.name === noOwner) || b.items.length - a.items.length || a.name.localeCompare(b.name); });
-    var col = COL[state.lang] === 'pt_BR' ? 'pt_BR' : 'en_CA', alt = col === 'pt_BR' ? 'en_CA' : 'pt_BR';
-    groups.forEach(function (g) {
-      var wrap = el('div', 'done-group');
-      var who = el('div', 'needs-who');
-      var av = el('span', 'needs-avatar', g.name === noOwner ? '?' : initials(g.name));
-      av.setAttribute('aria-hidden', 'true');
-      who.appendChild(av);
-      who.appendChild(el('strong', null, g.name));
-      who.appendChild(el('span', 'needs-count', fmtNumber(g.items.length)));
-      wrap.appendChild(who);
-      var ul = el('ul', 'needs-list');
-      g.items.forEach(function (x) {
-        var li = el('li');
-        var task = el('span', 'needs-task');
-        task.appendChild(el('span', 'done-id', str(x.task_id)));
-        task.appendChild(document.createTextNode(oneLine(x['title_' + col] || x['title_' + alt] || x.task_id)));
-        li.appendChild(task);
-        var tag = el('span', 'due-tag', tagDate(x.done_on));
-        tag.setAttribute('title', fill(uiText('label.done_on'), { date: tagDate(x.done_on) }));
-        li.appendChild(tag);
-        ul.appendChild(li);
-      });
-      wrap.appendChild(ul);
-      box.appendChild(wrap);
-    });
   }
 
   function renderHealth(kpi) {
